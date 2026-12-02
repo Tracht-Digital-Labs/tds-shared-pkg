@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **`splashScript` (`./astro`): one first-load splash for every TDS frontend.** On the first page a
+  tab loads from a site (a reload included) a navy layer with the wordmark and the brand bar covers the page
+  for 1.2 s to 2 s while fonts and first-screen images arrive, then fades. Once per tab session
+  (`sessionStorage["tds-splash"]`); never under reduced motion, `html[data-a11y-motion]` or
+  `html[data-no-splash]`. Brings its own style and layer: one `<script is:inline set:html={splashScript} />`.
 - **The consent banner can ask again about a purpose a site added.** A decision now records the
   categories the banner showed (`ConsentRecord.shown`); `askAgainFor` on `mountConsentBanner`,
   `ConsentBanner` and `consentBannerHostMarkup` shows the banner to every visitor whose decision
