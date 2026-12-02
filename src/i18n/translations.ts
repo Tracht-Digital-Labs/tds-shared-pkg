@@ -127,7 +127,7 @@ export const translations = {
       label: "Datenschutz-Einstellungen",
       title: "Ihre Auswahl",
       intro:
-        "Wir verwenden nur die Speicherung, die diese Seite zum Funktionieren braucht. Alles darüber hinaus setzen wir erst ein, wenn Sie zustimmen. Sie können Ihre Wahl jederzeit ändern.",
+        "Notwendige Speicherung ist immer aktiv, alles Weitere nur mit Zustimmung.",
       privacy: "Datenschutzerklärung",
       imprint: "Impressum",
       acceptAll: "Alle akzeptieren",
@@ -305,7 +305,7 @@ export const translations = {
       label: "Privacy settings",
       title: "Your choice",
       intro:
-        "We only use the storage this site needs to work. Anything beyond that we use once you agree. You can change your choice at any time.",
+        "Necessary storage is always on; anything else only with consent.",
       privacy: "Privacy policy",
       imprint: "Legal notice",
       acceptAll: "Accept all",

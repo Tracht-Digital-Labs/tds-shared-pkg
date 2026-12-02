@@ -85,6 +85,22 @@ describe("the plain-DOM banner is the React banner's twin", () => {
   });
 });
 
+describe("the first layer fits a 320px phone", () => {
+  // Three buttons wrapped to two rows below 22rem; with a five-line intro the
+  // German banner covered 47 % of a 320×568 first screen (2026-12-02).
+  it("offers exactly the two equal decisions as buttons", () => {
+    const host = mountDom(asking);
+    const decisions = [...host.querySelectorAll(".cookie-notice-actions button")];
+    expect(decisions.map((b) => b.className)).toEqual(["cookie-notice-btn", "cookie-notice-btn"]);
+  });
+
+  it("puts the settings in the text line, beside the privacy policy", () => {
+    const host = mountDom(asking);
+    const settings = host.querySelector(".cookie-notice-text button.cookie-notice-settings");
+    expect(settings?.textContent).toBe("Einstellungen");
+  });
+});
+
 describe("the plain-DOM banner behaves like the React one", () => {
   it("writes nothing before the visitor answers", () => {
     mountDom(asking);
@@ -224,8 +240,8 @@ describe("the server-rendered host", () => {
     expect(host.style.display).toBe("contents");
     host.dataset.categories = "analytics,bogus";
     stop = mountConsentBannerHost(document, { immediate: true });
-    expect(host.querySelectorAll(".cookie-notice-btn")).toHaveLength(3);
-    host.querySelector<HTMLButtonElement>(".cookie-notice-btn--ghost")!.click();
+    expect(host.querySelectorAll(".cookie-notice-btn")).toHaveLength(2);
+    host.querySelector<HTMLButtonElement>(".cookie-notice-settings")!.click();
     expect(host.querySelectorAll("dialog input[type=checkbox]")).toHaveLength(2);
   });
 

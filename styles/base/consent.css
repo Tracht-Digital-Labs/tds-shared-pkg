@@ -42,6 +42,15 @@
 .cookie-notice-link:hover {
   color: var(--color-accent);
 }
+/* "Einstellungen" in the text line: a <button> that reads as the link
+   beside it, because it opens a dialog rather than a page. */
+.cookie-notice-settings {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
 .cookie-notice-btn {
   flex: none;
   font-family: var(--font-body);
@@ -95,7 +104,7 @@
    the button BESIDE the text wherever a narrow text column still fits.
    `max-height` + scroll is the floor for the extreme zoom case, where even the
    compact notice would otherwise outgrow the viewport it is informing about.
-   The consent mode keeps its action row on a line of its own: three equal
+   The consent mode keeps its action row on a line of its own: two equal
    decisions squeezed beside a text column stop looking equal.
    No lane here on purpose: this element PUBLISHES `--tds-bottom-lane`, it does
    not read it. */
@@ -114,7 +123,7 @@
     font-size: 0.75rem;
     line-height: 1.45;
   }
-  /* The three decisions share one row on a phone too (2026-11-03, asked
+  /* The two decisions share one row on a phone too (2026-11-03, asked
      for): equal widths, a smaller label, no wrap. Only the narrowest screens
      (below 22rem) let them wrap again. */
   .cookie-notice-actions {
@@ -123,7 +132,7 @@
     gap: 0.375rem;
   }
   .cookie-notice-actions .cookie-notice-btn {
-    flex: 1 1 auto;
+    flex: 1 1 0;
     min-width: 0;
     padding: 0.5rem 0.5rem;
     font-size: 0.75rem;
