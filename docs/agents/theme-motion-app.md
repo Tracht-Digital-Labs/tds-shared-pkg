@@ -44,6 +44,15 @@ host, new tab, mailto, tel, download) → open/close for `summary`. A control wh
 none. `data-tip=""` or an ancestor's `data-no-tip` opt out. `aria-hidden`: it only repeats the accessible name.
 Hidden on press, key, wheel, scroll and `astro:before-swap`. Tests: `hoverTip.test.ts`.
 
+## `splashScript` (`src/astro`): the first-load splash (2026-12-02)
+
+Inline in `<head>` after the theme bootstrap in every layout: `<script is:inline set:html={splashScript} />`.
+On the first load of a tab session (`sessionStorage["tds-splash"]`, a reload included) it appends its own
+`<style>` and a navy `#tds-splash` layer (wordmark and brand bar, `aria-hidden`, no image) to `<html>` before
+`<body>` parses, holds it 1.2 s to 2 s while fonts and first-screen images load, then fades and removes both. A
+layer on top: nothing underneath is hidden. Off under reduced motion, `html[data-a11y-motion]` and
+`html[data-no-splash]` (set it on embeds and previews). Tests: `splash.test.ts`.
+
 ## `applyThemePreference` (`./theme`): the only write path
 
 It raises `tds:theme-change`, which the account sync listens to; a hand-rolled write stays per browser.
