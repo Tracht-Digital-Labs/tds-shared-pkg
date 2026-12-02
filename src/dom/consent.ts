@@ -158,10 +158,13 @@ function mount({
       return b;
     };
     if (asks) {
+      // "Einstellungen" decides nothing, so it sits in the text line as a link
+      // beside the privacy policy (2026-12-02). The two DECISIONS keep one
+      // class and one row: three buttons wrapped to two rows below 22rem and
+      // the notice covered a third of a 320px screen.
+      p.append("\u00a0· ", button(t.settings, "cookie-notice-link cookie-notice-settings", () => openSettings()));
       const actions = el("div", { class: "cookie-notice-actions" });
-      // The two DECISIONS share one class; only "Einstellungen" is quieter.
       actions.append(
-        button(t.settings, "cookie-notice-btn cookie-notice-btn--ghost", () => openSettings()),
         button(t.necessaryOnly, "cookie-notice-btn", () => save(necessaryOnly())),
         button(t.acceptAll, "cookie-notice-btn", () => save(grantShown(categories))),
       );
