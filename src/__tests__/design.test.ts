@@ -158,8 +158,8 @@ describe("surface token scale", () => {
 });
 
 describe("Full-HD scale (2026-12-03)", () => {
-  it("grows the root size from 1536px to 125% at 1920px, relative to the visitor's own size", () => {
-    expect(ruleBlock(base, "html")).toContain("font-size: clamp(100%, 100vw / 96, 125%)");
+  it("grows the root size from 1536px to 112.5% at 1920px, relative to the visitor's own size", () => {
+    expect(ruleBlock(base, "html")).toContain("font-size: clamp(100%, 50% + 100vw / 192, 112.5%)");
   });
 });
 
