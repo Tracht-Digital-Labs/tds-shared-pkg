@@ -189,6 +189,15 @@ describe("startAnalytics", () => {
     }
   });
 
+  it("counts a client-side page swap (Astro ClientRouter) as a page view", async () => {
+    grant();
+    start();
+    await settle();
+    document.dispatchEvent(new Event("astro:after-swap"));
+    await settle();
+    expect(events().filter((e) => e.t === "pageview")).toHaveLength(2);
+  });
+
   it("counts a back/forward-cache restore as a fresh page view with fresh milestones", async () => {
     grant();
     start();

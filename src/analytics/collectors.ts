@@ -218,6 +218,11 @@ export function trackLifecycle(t: Tracker): void {
     engaged = 0;
     t.pageview();
   });
+  // A site on Astro's ClientRouter swaps pages without a load (the freelance
+  // portfolio, 2026-12-03): each swap is a page view of its own, so the
+  // milestones and sections start over for it. The event never fires on
+  // sites without the router.
+  t.listen(document, "astro:after-swap", () => t.pageview());
 
   // A page prerendered on a hunch (speculation rules) runs this script before
   // anyone looks at it. Count it when it is actually shown.
