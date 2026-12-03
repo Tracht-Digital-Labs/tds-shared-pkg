@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Full-HD scale (`base/viewport-scale.css`, in `base.css`).** From 1536px of viewport width the root
+  font size follows the width (`clamp(100%, 100vw / 96, 125%)`), up to 125% at 1920px. Everything sized in rem
+  (type, spacing, Tailwind widths, site containers) grows with it; below 1536px nothing changes.
+- **The first-load splash's wordmark and bar follow the screen:** 24px on a phone up to 50px on Full HD, the bar
+  in em of the wordmark.
 - **`splashScript` (`./astro`): one first-load splash for every TDS frontend.** On the first page a
   tab loads from a site (a reload included) a navy layer with the wordmark and the brand bar covers the page
   for 1.2 s to 2 s while fonts and first-screen images arrive, then fades. Once per tab session
