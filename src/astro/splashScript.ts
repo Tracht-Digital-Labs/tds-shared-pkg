@@ -17,7 +17,7 @@ const CSS = [
   "background:var(--color-surface-navy,#050f68);color:#fff;opacity:1;",
   `transition:opacity ${SPLASH_FADE_MS}ms cubic-bezier(.2,.7,.2,1)}`,
   "#tds-splash.is-out{opacity:0;pointer-events:none}",
-  // The mark's size follows the screen (2026-12-03): 24px on a phone, 50px
+  // The mark's size follows the screen (2026-12-03): 24px on a phone, ~47px
   // on Full HD (with the root scale of base/viewport-scale.css). The bar is
   // in em of it, so it keeps its proportion: 4.8em × .22em, three segments.
   "#tds-splash>span{display:grid;justify-items:center;gap:.6em;padding-inline:1.5rem;text-align:center;",
