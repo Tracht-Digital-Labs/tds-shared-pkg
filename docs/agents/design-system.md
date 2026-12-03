@@ -24,6 +24,10 @@
 
 ## Type
 
+**Full-HD scale (`base/viewport-scale.css`):** the root size is `clamp(100%, 100vw / 96, 125%)`, so from 1536px
+every rem grows with the width up to 125% at 1920px. Size in rem, not px, whatever should grow with it. A `vw`-only
+size next to text loses its proportion above 1536px: add `(1rem - 16px) * k`, k = its vw value at 1536px in rem.
+
 Lato display (headings, wordmark), Plus Jakarta Sans body, JetBrains Mono. Each app JS-imports the Fontsource packages in
 its `Layout.astro` frontmatter, never via CSS `@import`.
 

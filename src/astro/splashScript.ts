@@ -17,11 +17,15 @@ const CSS = [
   "background:var(--color-surface-navy,#050f68);color:#fff;opacity:1;",
   `transition:opacity ${SPLASH_FADE_MS}ms cubic-bezier(.2,.7,.2,1)}`,
   "#tds-splash.is-out{opacity:0;pointer-events:none}",
-  "#tds-splash>span{display:grid;justify-items:center;gap:1rem}",
-  '#tds-splash b{font:700 1.125rem/1.2 var(--font-display,"Lato","Helvetica Neue",Arial,sans-serif);letter-spacing:-.01em}',
-  "#tds-splash i{display:block;width:86px;height:4px;border-radius:999px;background-repeat:no-repeat;",
+  // The mark's size follows the screen (2026-12-03): 24px on a phone, 50px
+  // on Full HD (with the root scale of base/viewport-scale.css). The bar is
+  // in em of it, so it keeps its proportion: 4.8em × .22em, three segments.
+  "#tds-splash>span{display:grid;justify-items:center;gap:.6em;padding-inline:1.5rem;text-align:center;",
+  "font-size:clamp(1.5rem,1rem + 1.5vw,2.5rem)}",
+  '#tds-splash b{font:700 1em/1.15 var(--font-display,"Lato","Helvetica Neue",Arial,sans-serif);letter-spacing:-.015em}',
+  "#tds-splash i{display:block;width:4.8em;height:.22em;border-radius:999px;background-repeat:no-repeat;",
   "background-image:linear-gradient(#a4153f,#a4153f),linear-gradient(#ff7a9c,#ff7a9c),linear-gradient(#e9b455,#e9b455);",
-  "background-size:42px 100%,20px 100%,12px 100%;background-position:0 0,48px 0,74px 0;",
+  "background-size:2.35em 100%,1.1em 100%,.68em 100%;background-position:0 0,2.68em 0,4.12em 0;",
   "animation:tds-splash-draw 900ms cubic-bezier(.2,.7,.2,1) both}",
   "@keyframes tds-splash-draw{from{clip-path:inset(0 100% 0 0 round 999px)}to{clip-path:inset(0 0 0 0 round 999px)}}",
   "html.tds-splash-lock{overflow:hidden}",

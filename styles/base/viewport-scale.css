@@ -1,0 +1,23 @@
+/* =====================================================================
+   FULL-HD SCALE (2026-12-03, decided by Julian): on a wide screen the whole
+   page grows with it.
+
+   Up to 1536px of viewport width nothing changes (1rem = the browser's
+   size, 16px by default). From there the root size follows the width,
+   `100vw / 96`, until 125% at 1920px (Full HD), and stays there on wider
+   screens. Every type size, spacing, radius in rem and content width in
+   rem (Tailwind's `max-w-*`, the site containers) grows with it, so a Full
+   HD screen shows the same composition as a 1536px one, a quarter larger.
+
+   `clamp(100%, …, 125%)` and not px: the floor and the cap are relative to
+   the visitor's own font-size setting, so a larger default text size still
+   wins. Browser zoom keeps working (it narrows the CSS viewport, and the
+   floor holds the text at the visitor's size × zoom). Media queries in
+   rem/em are unaffected: they always read the browser's initial size.
+
+   A size in `vw` alone grows with the width but not with this scale; next
+   to text that does, add `(1rem - 16px) * k` (k = the vw value at 1536px
+   in rem) so it keeps its proportion. Sizes in px stay as they are. */
+html {
+  font-size: clamp(100%, 100vw / 96, 125%);
+}

@@ -39,6 +39,7 @@
 
 @import "./base/colors.css";
 @import "./base/scale.css";
+@import "./base/viewport-scale.css";
 @import "./base/color-scheme.css";
 @import "./base/elements.css";
 @import "./base/theme-switch.css";
