@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **`AnalyticsSite` includes `"freelance"`** for freelance.tracht-digital.de (the collector maps the host in
   tds-ext-analytics 0.1.7).
+- **The statistics count a page swap of Astro's ClientRouter (`astro:after-swap`) as a page view**, with fresh
+  scroll milestones and sections; before, a site with the router counted only its first page.
 
 ### Changed
 - **The Full-HD scale tops out at 112.5% instead of 125%:** `clamp(100%, 50% + 100vw / 192, 112.5%)`, still from 1536px,
