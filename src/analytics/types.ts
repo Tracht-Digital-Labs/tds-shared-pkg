@@ -1,4 +1,4 @@
-export type AnalyticsSite = "landing" | "blog" | "tools" | "auth" | "shop";
+export type AnalyticsSite = "landing" | "blog" | "tools" | "auth" | "shop" | "freelance";
 
 export interface AnalyticsOptions {
   site: AnalyticsSite;
