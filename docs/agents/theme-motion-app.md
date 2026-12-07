@@ -47,9 +47,13 @@ Hidden on press, key, wheel, scroll and `astro:before-swap`. Tests: `hoverTip.te
 ## `splashScript` (`src/astro`): the first-load splash (2026-12-02)
 
 Inline in `<head>` after the theme bootstrap in every layout: `<script is:inline set:html={splashScript} />`.
-On the first load of a tab session (`sessionStorage["tds-splash"]`, a reload included) it appends its own
-`<style>` and a navy `#tds-splash` layer (wordmark and brand bar, `aria-hidden`, no image) to `<html>` before
-`<body>` parses, holds it 1.2 s to 2 s while fonts and first-screen images load, then fades and removes both. A
+It appends its own `<style>` and a `#tds-splash` layer (wordmark and brand bar, `aria-hidden`, no image) to
+`<html>` before `<body>` parses and holds it 1.4 s to 2.4 s while fonts and first-screen images load. The words
+rise one after the other and the bar's three segments draw in; on the way out the navy pane lifts like a curtain
+with a bordeaux pane trailing it, then both are removed. **When** (2026-12-07): without "Komfort" consent
+(`functional`) once per tab session (`sessionStorage["tds-splash"]`, a reload never shows it again); with it once
+per 30 days per browser (`localStorage["tds-splash"]`, the time it was shown; deleted on the next load after the
+consent is withdrawn). A site that wants the 30 days must offer `functional` in its banner. A
 layer on top: nothing underneath is hidden. Off under reduced motion, `html[data-a11y-motion]` and
 `html[data-no-splash]` (set it on embeds and previews). Tests: `splash.test.ts`.
 

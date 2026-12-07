@@ -2,41 +2,68 @@
  * The first-load splash of every TDS frontend (2026-12-02). Re-exported from
  * `./astro`.
  */
+import { CONSENT_VERSION } from "../consent/categories.js";
+import { CONSENT_EVENT, CONSENT_KEY } from "../consent/store.js";
 
-/** The `sessionStorage` key that marks "this tab session has seen it". */
+/** The storage key that marks "this browser has seen it" (session or local). */
 export const SPLASH_SESSION_KEY = "tds-splash";
-/** Never shorter: long enough for the wordmark and its brand bar to land. */
-export const SPLASH_MIN_MS = 1200;
+/**
+ * How long a browser with "Komfort" consent remembers the splash (2026-12-07):
+ * about as long as it keeps the site's files cached, so the splash comes back
+ * roughly when a load is a cold one again.
+ */
+export const SPLASH_REMEMBER_DAYS = 30;
+/** Never shorter: long enough for the words and the brand bar to land. */
+export const SPLASH_MIN_MS = 1400;
 /** Never longer: a slow image cannot hold the page. */
-export const SPLASH_MAX_MS = 2000;
-/** Length of the fade-out; the layer is removed after it. */
-export const SPLASH_FADE_MS = 360;
+export const SPLASH_MAX_MS = 2400;
+/** Length of the exit (the curtain lifting); the layer is removed after it. */
+export const SPLASH_FADE_MS = 800;
+
+const EASE_OUT = "cubic-bezier(.16,1,.3,1)";
+const EASE_CURTAIN = "cubic-bezier(.7,0,.2,1)";
 
 const CSS = [
-  "#tds-splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;",
-  "background:var(--color-surface-navy,#050f68);color:#fff;opacity:1;",
-  `transition:opacity ${SPLASH_FADE_MS}ms cubic-bezier(.2,.7,.2,1)}`,
-  "#tds-splash.is-out{opacity:0;pointer-events:none}",
+  "#tds-splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;color:#fff}",
+  "#tds-splash.is-out{pointer-events:none}",
+  // Two panes, bordeaux under navy. On the way out the navy lifts first and
+  // the bordeaux follows a moment later, so a band of the brand's second
+  // colour runs up the screen ahead of the page.
+  "#tds-splash>s,#tds-splash>u{position:absolute;inset:0;clip-path:inset(0 0 0 0);",
+  `transition:clip-path 620ms ${EASE_CURTAIN}}`,
+  "#tds-splash>s{background:#a4153f}",
+  "#tds-splash>u{background:var(--color-surface-navy,#050f68)}",
+  "#tds-splash.is-out>u{clip-path:inset(0 0 100% 0);transition-delay:80ms}",
+  "#tds-splash.is-out>s{clip-path:inset(0 0 100% 0);transition-delay:150ms}",
   // The mark's size follows the screen (2026-12-03): 24px on a phone, ~47px
   // on Full HD (with the root scale of base/viewport-scale.css). The bar is
-  // in em of it, so it keeps its proportion: 4.8em × .22em, three segments.
-  "#tds-splash>span{display:grid;justify-items:center;gap:.6em;padding-inline:1.5rem;text-align:center;",
-  "font-size:clamp(1.5rem,1rem + 1.5vw,2.5rem)}",
+  // in em of it, so it keeps its proportion.
+  "#tds-splash>span{position:relative;display:grid;justify-items:center;gap:.6em;padding-inline:1.5rem;",
+  "text-align:center;font-size:clamp(1.5rem,1rem + 1.5vw,2.5rem);",
+  "transition:transform 300ms cubic-bezier(.4,0,1,1),opacity 300ms linear}",
+  "#tds-splash.is-out>span{transform:translateY(-.5em);opacity:0}",
   '#tds-splash b{font:700 1em/1.15 var(--font-display,"Lato","Helvetica Neue",Arial,sans-serif);letter-spacing:-.015em}',
-  "#tds-splash i{display:block;width:4.8em;height:.22em;border-radius:999px;background-repeat:no-repeat;",
-  "background-image:linear-gradient(#a4153f,#a4153f),linear-gradient(#ff7a9c,#ff7a9c),linear-gradient(#e9b455,#e9b455);",
-  "background-size:2.35em 100%,1.1em 100%,.68em 100%;background-position:0 0,2.68em 0,4.12em 0;",
-  "animation:tds-splash-draw 900ms cubic-bezier(.2,.7,.2,1) both}",
-  "@keyframes tds-splash-draw{from{clip-path:inset(0 100% 0 0 round 999px)}to{clip-path:inset(0 0 0 0 round 999px)}}",
+  // Each word rises out of its own mask, one after the other.
+  "#tds-splash b>span{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}",
+  `#tds-splash b>span>span{display:inline-block;animation:tds-splash-rise 700ms ${EASE_OUT} both}`,
+  "#tds-splash b>span:nth-of-type(2)>span{animation-delay:90ms}",
+  "#tds-splash b>span:nth-of-type(3)>span{animation-delay:180ms}",
+  "@keyframes tds-splash-rise{from{transform:translateY(110%)}to{transform:none}}",
+  // The brand bar: three segments drawn left to right, one after the other.
+  "#tds-splash>span>i{display:flex;gap:.33em;height:.22em}",
+  `#tds-splash>span>i>i{border-radius:999px;transform-origin:left;animation:tds-splash-draw 520ms ${EASE_OUT} both}`,
+  "#tds-splash>span>i>i:nth-child(1){width:2.35em;background:#a4153f;animation-delay:480ms}",
+  "#tds-splash>span>i>i:nth-child(2){width:1.1em;background:#ff7a9c;animation-delay:600ms}",
+  "#tds-splash>span>i>i:nth-child(3){width:.68em;background:#e9b455;animation-delay:700ms}",
+  "@keyframes tds-splash-draw{from{transform:scaleX(0)}to{transform:none}}",
   "html.tds-splash-lock{overflow:hidden}",
 ].join("");
 
 /**
- * The first-load splash: on the first page a browser tab loads from a TDS
- * site — also when that first load is a reload — a navy layer with the
- * wordmark and the brand bar covers the page while fonts and the images in
- * the first screen arrive, at least {@link SPLASH_MIN_MS} and at most
- * {@link SPLASH_MAX_MS}, then fades.
+ * The first-load splash: a navy layer with the wordmark and the brand bar
+ * covers the page while fonts and the images in the first screen arrive, at
+ * least {@link SPLASH_MIN_MS} and at most {@link SPLASH_MAX_MS}, then lifts
+ * away like a curtain.
  *
  * Inline in `<head>` with `set:html`, after {@link themeBootstrapScript}:
  * `<script is:inline set:html={splashScript} />`. It brings its own style and
@@ -45,37 +72,80 @@ const CSS = [
  * a layer ON TOP, nothing underneath is hidden, so the page's own LCP element
  * and what crawlers read stay the same.
  *
- * Once per tab session: `sessionStorage["tds-splash"]` (gone when the tab
- * closes, never sent anywhere; decided by Julian on 2026-12-02). Each site is
- * its own origin, so each shows it once per session. Never without JS, without
- * `sessionStorage`, under `prefers-reduced-motion` or the site's motion switch
- * (`html[data-a11y-motion]`), or where `<html>` carries `data-no-splash`.
+ * When it shows (2026-12-07, decided by Julian):
+ * - Without "Komfort" consent (`functional` in the consent record): once per
+ *   tab session, `sessionStorage["tds-splash"]`, as before. A reload in the
+ *   same tab does not show it again.
+ * - With it: once per {@link SPLASH_REMEMBER_DAYS} days per browser,
+ *   `localStorage["tds-splash"]` holding the time it was shown. Withdrawing
+ *   the consent deletes that entry on the next load.
+ * Each site is its own origin and decides on its own. Never without JS,
+ * without storage, under `prefers-reduced-motion` or the site's motion
+ * switch (`html[data-a11y-motion]`), or where `<html>` carries `data-no-splash`.
  */
 export const splashScript: string = `(function () {
   try {
-    var d = document, r = d.documentElement, ss;
-    try { ss = window.sessionStorage; } catch (e) { return; }
-    if (!ss || ss.getItem(${JSON.stringify(SPLASH_SESSION_KEY)})) return;
-    ss.setItem(${JSON.stringify(SPLASH_SESSION_KEY)}, "1");
+    var d = document, r = d.documentElement, w = window, KEY = ${JSON.stringify(SPLASH_SESSION_KEY)};
+    var ss, ls = null;
+    try { ss = w.sessionStorage; } catch (e) { return; }
+    if (!ss) return;
+    try { ls = w.localStorage; } catch (e) { ls = null; }
+
+    var comfort = false;
+    if (ls) {
+      try {
+        var c = JSON.parse(ls.getItem(${JSON.stringify(CONSENT_KEY)}) || "null");
+        comfort = !!(c && c.v === ${CONSENT_VERSION} && c.choices && c.choices.functional === true);
+      } catch (e) { comfort = false; }
+      if (!comfort) ls.removeItem(KEY);
+    }
+
+    var now = Date.now(), seen = !!ss.getItem(KEY);
+    if (comfort) {
+      var at = Number(ls.getItem(KEY));
+      if (at > 0 && now - at < ${SPLASH_REMEMBER_DAYS} * 864e5) seen = true;
+      else ls.setItem(KEY, String(now));
+    }
+    ss.setItem(KEY, "1");
+    // A decision made on this page counts at once: granted, the splash this
+    // tab has shown is remembered; withdrawn, the remembered time goes.
+    if (ls) w.addEventListener(${JSON.stringify(CONSENT_EVENT)}, function (e) {
+      try {
+        var granted = !!(e.detail && e.detail.choices && e.detail.choices.functional === true);
+        if (granted) { if (!ls.getItem(KEY)) ls.setItem(KEY, String(Date.now())); }
+        else ls.removeItem(KEY);
+      } catch (err) { /* storage refused: nothing to remember */ }
+    });
+    if (seen) return;
     if (r.hasAttribute("data-no-splash") || r.hasAttribute("data-a11y-motion")) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     var style = d.createElement("style");
     style.textContent = ${JSON.stringify(CSS)};
     var layer = d.createElement("div");
     layer.id = "tds-splash";
     layer.setAttribute("aria-hidden", "true");
+    layer.appendChild(d.createElement("s"));
+    layer.appendChild(d.createElement("u"));
     var mark = d.createElement("span");
     var name = d.createElement("b");
-    name.textContent = "Tracht Digital Solutions";
+    ["Tracht", "Digital", "Solutions"].forEach(function (word, i) {
+      if (i) name.appendChild(d.createTextNode(" "));
+      var mask = d.createElement("span"), inner = d.createElement("span");
+      inner.textContent = word;
+      mask.appendChild(inner);
+      name.appendChild(mask);
+    });
+    var bar = d.createElement("i");
+    for (var k = 0; k < 3; k++) bar.appendChild(d.createElement("i"));
     mark.appendChild(name);
-    mark.appendChild(d.createElement("i"));
+    mark.appendChild(bar);
     layer.appendChild(mark);
     (d.head || r).appendChild(style);
     r.appendChild(layer);
     r.classList.add("tds-splash-lock");
 
-    var t0 = Date.now(), done = false;
+    var done = false;
     function leave() {
       if (done) return;
       done = true;
@@ -86,11 +156,11 @@ export const splashScript: string = `(function () {
           if (layer.parentNode) layer.parentNode.removeChild(layer);
           if (style.parentNode) style.parentNode.removeChild(style);
         }, ${SPLASH_FADE_MS});
-      }, Math.max(0, ${SPLASH_MIN_MS} - (Date.now() - t0)));
+      }, Math.max(0, ${SPLASH_MIN_MS} - (Date.now() - now)));
     }
     setTimeout(leave, ${SPLASH_MAX_MS});
     function ready() {
-      var h = window.innerHeight, waits = [];
+      var h = w.innerHeight, waits = [];
       d.querySelectorAll("img").forEach(function (img) {
         var b = img.getBoundingClientRect();
         if (b.bottom > 0 && b.top < h && b.width > 0 && !img.complete) {
