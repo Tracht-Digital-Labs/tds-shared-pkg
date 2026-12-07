@@ -85,7 +85,7 @@ export const translations = {
       },
     },
     footer: {
-      slogan: "Digitale Lösungen, die passen.",
+      slogan: "Websites, Software und Digitalisierung für Betriebe.",
       tagline: "Aus Schwarzenbek bei Hamburg.",
       nav: "Navigation",
       contactTitle: "Kontakt",
@@ -149,7 +149,7 @@ export const translations = {
         functional: {
           label: "Komfort",
           description:
-            "Merkt sich Einstellungen, die die Bedienung angenehmer machen, für den Betrieb aber nicht nötig sind, etwa eine zuletzt gewählte Ansicht oder, im Journal, welche Themen Sie gelesen haben, um passende Artikel vorzuschlagen. Gespeichert nur in Ihrem Browser, höchstens 180 Tage.",
+            "Merkt sich, was die Bedienung angenehmer macht, für den Betrieb aber nicht nötig ist: die zuletzt gewählte Ansicht, dass Sie die Startanimation schon gesehen haben, und im Journal, welche Themen Sie gelesen haben, um passende Artikel vorzuschlagen. Gespeichert nur in Ihrem Browser, höchstens 180 Tage.",
         },
         analytics: {
           label: "Statistik",
@@ -267,7 +267,7 @@ export const translations = {
       },
     },
     footer: {
-      slogan: "Digital solutions that fit.",
+      slogan: "Websites, software and digitalization for businesses.",
       tagline: "From Schwarzenbek near Hamburg.",
       nav: "Navigation",
       contactTitle: "Contact",
@@ -327,7 +327,7 @@ export const translations = {
         functional: {
           label: "Convenience",
           description:
-            "Remembers settings that make the site nicer to use but are not required to operate it: the view you last picked, say, or, in the journal, which topics you read so it can suggest matching articles. Stored only in your browser, for at most 180 days.",
+            "Remembers what makes the site nicer to use but is not required to operate it: the view you last picked, that you have already seen the opening animation, and in the journal which topics you read, so it can suggest matching articles. Stored only in your browser, for at most 180 days.",
         },
         analytics: {
           label: "Statistics",

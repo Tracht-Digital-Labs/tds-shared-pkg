@@ -21,7 +21,14 @@
 
 export { pageTransitionOptIn, themeBootstrapScript, pageDirectionScript, speculationRules } from "./headScripts.js";
 export { errorBounceScript, offscreenAnimationScript, hoverTipScript } from "./motionScripts.js";
-export { splashScript, SPLASH_SESSION_KEY, SPLASH_MIN_MS, SPLASH_MAX_MS, SPLASH_FADE_MS } from "./splashScript.js";
+export {
+  splashScript,
+  SPLASH_SESSION_KEY,
+  SPLASH_REMEMBER_DAYS,
+  SPLASH_MIN_MS,
+  SPLASH_MAX_MS,
+  SPLASH_FADE_MS,
+} from "./splashScript.js";
 
 /**
  * lightningcss prefixing targets for the CSS minify step. Includes a
