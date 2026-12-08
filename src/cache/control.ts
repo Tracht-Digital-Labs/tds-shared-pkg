@@ -17,6 +17,8 @@ export interface ControlOptions {
   onInvalidate?: () => void;
   alwaysPaths: string[];
   rebuildUrl?: (key: string, origin: string) => string;
+  /** The public origin a rebuild requests pages from; see `PageCacheOptions.origin`. */
+  origin?: string;
   concurrency: number;
 }
 
@@ -32,7 +34,7 @@ const STATUS_LIST_LIMIT = 500;
 type RenderOutcome = "rebuilt" | "skipped" | { status: number | string };
 
 export function createControl(options: ControlOptions) {
-  const { store, events, onInvalidate, alwaysPaths, rebuildUrl, concurrency } = options;
+  const { store, events, onInvalidate, alwaysPaths, rebuildUrl, origin: publicOrigin, concurrency } = options;
 
   /** The active token when the request carries it, else the response refusing it. */
   function authorize(request: Request): string | Response {
@@ -68,9 +70,16 @@ export function createControl(options: ControlOptions) {
     return json({ purged: requested, unknownEvents });
   }
 
-  /** Request one page again with the refresh header and classify what came back. */
+  /**
+   * Request one page again with the refresh header and classify what came back.
+   *
+   * `nocache` makes the web server hand the request to Node instead of the
+   * stored file (every site's .htaccess skips the cache for it); the store
+   * files the render under the path, so the query never reaches a key.
+   */
   async function render(path: string, origin: string, token: string): Promise<RenderOutcome> {
-    const target = rebuildUrl ? rebuildUrl(path, origin) : new URL(path, origin).toString();
+    const target = new URL(rebuildUrl ? rebuildUrl(path, origin) : new URL(path, origin).toString());
+    target.searchParams.set("nocache", "1");
     const res = await fetch(target, { headers: { [REFRESH_HEADER]: token } });
     // Drain the body so the connection is released; the middleware already stored it.
     await res.arrayBuffer();
@@ -94,12 +103,12 @@ export function createControl(options: ControlOptions) {
     const failed: Array<{ path: string; status: number | string }> = [];
     await forEachConcurrently(paths, concurrency, async (path) => {
       try {
-        const outcome = await render(path, url.origin, token);
+        const outcome = await render(path, publicOrigin ?? url.origin, token);
         if (outcome === "rebuilt") rebuilt.push(path);
         else if (outcome === "skipped") skipped.push(path);
         else failed.push({ path, status: outcome.status });
       } catch (err) {
-        failed.push({ path, status: String(err) });
+        failed.push({ path, status: describeFailure(err) });
       }
     });
 
@@ -128,6 +137,19 @@ export function createControl(options: ControlOptions) {
     if (action === "rebuild") return rebuild(payload, requested, resolved.unknown, url, token);
     return json({ error: "not_found" }, 404);
   };
+}
+
+/**
+ * A failed request in words that name the cause. Node's fetch reports every
+ * network failure as "TypeError: fetch failed" and keeps the reason
+ * (ECONNREFUSED, ENOTFOUND, a certificate error) on `cause`.
+ */
+function describeFailure(err: unknown): string {
+  const text = String(err);
+  const cause = err instanceof Error ? (err.cause as { code?: unknown; message?: unknown } | undefined) : undefined;
+  if (!cause) return text;
+  const reason = typeof cause.code === "string" ? cause.code : String(cause.message ?? cause);
+  return `${text} (${reason})`;
 }
 
 /** Run `task` over `items` with at most `limit` in flight. */
