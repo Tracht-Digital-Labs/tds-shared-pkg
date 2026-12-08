@@ -374,6 +374,43 @@ describe("the panel", () => {
     expect(tabs).toEqual(["Chat", "Kontakt"]);
   });
 
+  it("moves focus into the panel on open and back to the launcher on close", async () => {
+    const u = await open();
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Schließen" }));
+    await u.click(screen.getByRole("button", { name: "Schließen" }));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: /Fragen\? Schreib uns/ }));
+  });
+
+  it("closes on Escape", async () => {
+    const u = await open();
+    await u.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("is a tab list with one tab stop, arrow keys and a labelled panel", async () => {
+    const u = await open();
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs.map((t) => t.tabIndex)).toEqual([0, -1, -1, -1]);
+    tabs[0]!.focus();
+    await u.keyboard("{ArrowRight}");
+    const faq = screen.getByRole("tab", { name: "FAQ" });
+    expect(document.activeElement).toBe(faq);
+    expect(faq.getAttribute("aria-selected")).toBe("true");
+    const panel = screen.getByRole("tabpanel");
+    expect(faq.getAttribute("aria-controls")).toBe(panel.id);
+    expect(panel.getAttribute("aria-labelledby")).toBe(faq.id);
+    await u.keyboard("{End}");
+    expect(document.activeElement).toBe(screen.getByRole("tab", { name: "Kontakt" }));
+  });
+
+  it("names every visitor field, not only by placeholder", async () => {
+    const u = await open();
+    await u.click(screen.getByRole("tab", { name: "Kontakt" }));
+    for (const field of screen.getByRole("tabpanel").querySelectorAll("input:not([aria-hidden]), textarea")) {
+      expect(field.getAttribute("aria-label")).toBeTruthy();
+    }
+  });
+
   it("speaks English when asked", async () => {
     await open({ lang: "en" });
     expect(screen.getByRole("button", { name: "Close" })).toBeTruthy();

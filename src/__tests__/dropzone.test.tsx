@@ -71,6 +71,33 @@ describe("FileDropZone", () => {
     expect(onFiles).not.toHaveBeenCalled();
   });
 
+  it("announces rejected files itself when the tool passes no onReject", () => {
+    document.documentElement.lang = "de";
+    const { container } = render(<FileDropZone label="PDF" accept=".pdf" onFiles={vi.fn()} />);
+    fireEvent.drop(container.firstChild as Element, { dataTransfer: transfer([txt]) });
+    expect(screen.getByRole("alert").textContent).toBe("Dieser Dateityp wird nicht unterstützt: c.txt");
+    fireEvent.drop(container.firstChild as Element, { dataTransfer: transfer([pdf]) });
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("speaks the page language and takes a tool's own wording", () => {
+    document.documentElement.lang = "en";
+    const { container } = render(<FileDropZone label="PDF" accept=".pdf" onFiles={vi.fn()} />);
+    fireEvent.drop(container.firstChild as Element, { dataTransfer: transfer([txt]) });
+    expect(screen.getByRole("alert").textContent).toBe("This file type is not supported: c.txt");
+    cleanup();
+    const own = render(<FileDropZone label="PDF" accept=".pdf" rejectMessage="Nur PDF:" onFiles={vi.fn()} />);
+    fireEvent.drop(own.container.firstChild as Element, { dataTransfer: transfer([txt]) });
+    expect(screen.getByRole("alert").textContent).toBe("Nur PDF: c.txt");
+    document.documentElement.lang = "";
+  });
+
+  it("stays quiet when the tool handles rejections itself", () => {
+    const { container } = render(<FileDropZone label="PDF" accept=".pdf" onFiles={vi.fn()} onReject={vi.fn()} />);
+    fireEvent.drop(container.firstChild as Element, { dataTransfer: transfer([txt]) });
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
   it("marks the zone while files hover and swaps in the active label", () => {
     const { container } = render(<FileDropZone label="Bilder" activeLabel="Loslassen" onFiles={() => {}} />);
     const zone = container.firstChild as HTMLElement;
@@ -164,6 +191,7 @@ describe(".tds-dropzone styles", () => {
     for (const state of ["data-over", "data-page-drag", "data-dropped", "data-disabled"]) {
       expect(css, state).toContain(`.tds-dropzone[${state}]`);
     }
+    expect(css).toContain(".tds-dropzone__reject");
   });
 
   it("draws no line around itself (the tools site is flat)", () => {

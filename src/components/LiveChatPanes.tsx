@@ -108,9 +108,9 @@ export function ChatPane({ api, frontend, greeting, t }: { api: LiveChatApi; fro
       <div className="live-chat-cta__chat">
         <p className="live-chat-cta__greeting">{greeting}</p>
         <p className="live-chat-cta__hint">{t.startPrompt}</p>
-        <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t.namePh} />
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.emailPh} />
-        <textarea value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t.msgPh} rows={3} />
+        <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t.namePh} aria-label={t.namePh} autoComplete="name" />
+        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.emailPh} aria-label={t.emailPh} autoComplete="email" />
+        <textarea value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t.msgPh} aria-label={t.msgPh} rows={3} />
         <button type="button" onClick={start} disabled={busy || !draft.trim()}>{t.start}</button>
       </div>
     );
@@ -118,7 +118,7 @@ export function ChatPane({ api, frontend, greeting, t }: { api: LiveChatApi; fro
 
   return (
     <div className="live-chat-cta__chat">
-      <div className="live-chat-cta__messages">
+      <div className="live-chat-cta__messages" role="log" aria-live="polite">
         {messages.length === 0 ? <p className="live-chat-cta__hint">{greeting}</p> : null}
         {messages.map((m) => (
           <div key={m.id} className={`live-chat-cta__msg live-chat-cta__msg--${m.author}`}>
@@ -132,6 +132,7 @@ export function ChatPane({ api, frontend, greeting, t }: { api: LiveChatApi; fro
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder={t.msgPh}
+          aria-label={t.msgPh}
           rows={2}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
@@ -221,14 +222,14 @@ export function ContactPane({ api, frontend, t }: { api: LiveChatApi; frontend: 
     }
   };
 
-  if (done) return <p className="live-chat-cta__ok">{t.contactOk}</p>;
+  if (done) return <p className="live-chat-cta__ok" role="status">{t.contactOk}</p>;
 
   return (
     <div className="live-chat-cta__contact">
-      <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t.namePh} />
-      <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.emailPh} />
-      <input type="text" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder={t.subjectPh} />
-      <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.contactMsgPh} rows={4} />
+      <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t.namePh} aria-label={t.namePh} autoComplete="name" />
+      <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.emailPh} aria-label={t.emailPh} autoComplete="email" />
+      <input type="text" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder={t.subjectPh} aria-label={t.subjectPh} />
+      <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.contactMsgPh} aria-label={t.contactMsgPh} rows={4} />
       {/* Honeypot — hidden from users, filled only by bots. */}
       <input
         type="text"
@@ -239,7 +240,7 @@ export function ContactPane({ api, frontend, t }: { api: LiveChatApi; frontend: 
         aria-hidden="true"
         style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
       />
-      {status ? <p className="live-chat-cta__err">{status}</p> : null}
+      {status ? <p className="live-chat-cta__err" role="alert">{status}</p> : null}
       <button type="button" onClick={submit} disabled={busy}>{t.contactSend}</button>
     </div>
   );

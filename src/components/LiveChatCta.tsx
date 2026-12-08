@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import type { Language } from "../i18n/translations";
 import { STR, type LiveChatConfig as Config, type TabKey } from "./liveChatCopy";
 import { ChatPane, ContactPane, DocsPane, FaqPane } from "./LiveChatPanes";
@@ -43,6 +43,19 @@ export default function LiveChatCta({ frontend, apiBase, lang = "de" }: LiveChat
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<TabKey>("chat");
   const launcherRef = useRef<HTMLDivElement | null>(null);
+  const launcherButtonRef = useRef<HTMLButtonElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+  const tabListRef = useRef<HTMLDivElement | null>(null);
+  const wasOpen = useRef(false);
+  const idPrefix = useId();
+
+  /* Opening moves focus into the panel, closing hands it back to the launcher
+     (WCAG 2.4.3). Only after a real open: the first render must not steal focus. */
+  useEffect(() => {
+    if (open) closeRef.current?.focus();
+    else if (wasOpen.current) launcherButtonRef.current?.focus();
+    wasOpen.current = open;
+  }, [open]);
 
   // Omitting `apiBase` used to mean same-origin, which was silently wrong on
   // the one surface that omits it: the panel is a static site on its own host,
@@ -143,6 +156,21 @@ export default function LiveChatCta({ frontend, apiBase, lang = "de" }: LiveChat
     }
   };
 
+  /* ←/→/Home/End move and activate, as in the shared `Tabs`. */
+  const onTabKey = (event: KeyboardEvent<HTMLDivElement>, keys: TabKey[]) => {
+    const index = keys.indexOf(tab);
+    let next = -1;
+    if (event.key === "ArrowRight") next = (index + 1) % keys.length;
+    else if (event.key === "ArrowLeft") next = (index - 1 + keys.length) % keys.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = keys.length - 1;
+    if (next < 0) return;
+    event.preventDefault();
+    const key = keys[next]!;
+    setTab(key);
+    tabListRef.current?.querySelector<HTMLElement>(`#${CSS.escape(`${idPrefix}-tab-${key}`)}`)?.focus();
+  };
+
   if (!config || hidden) return null;
 
   const enabledTabs = (["chat", "faq", "docs", "contact"] as TabKey[]).filter((k) => config.tabs[k]);
@@ -157,7 +185,7 @@ export default function LiveChatCta({ frontend, apiBase, lang = "de" }: LiveChat
         className="live-chat-cta live-chat-cta--closed"
         style={{ "--lc-accent": accent } as CSSProperties}
       >
-        <button type="button" className="live-chat-cta__launcher" onClick={() => setOpen(true)}>
+        <button ref={launcherButtonRef} type="button" className="live-chat-cta__launcher" aria-haspopup="dialog" aria-expanded="false" onClick={() => setOpen(true)}>
           <span className="live-chat-cta__launcher-icon" aria-hidden="true">💬</span>
           <span className="live-chat-cta__launcher-label">{config.cta.label}</span>
         </button>
@@ -169,25 +197,51 @@ export default function LiveChatCta({ frontend, apiBase, lang = "de" }: LiveChat
   }
 
   return (
-    <div className="live-chat-cta live-chat-cta--open" style={{ "--lc-accent": accent } as CSSProperties} role="dialog" aria-label={config.cta.label}>
+    <div
+      className="live-chat-cta live-chat-cta--open"
+      style={{ "--lc-accent": accent } as CSSProperties}
+      role="dialog"
+      aria-label={config.cta.label}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.stopPropagation();
+          setOpen(false);
+        }
+      }}
+    >
       <header className="live-chat-cta__head">
         <span className="live-chat-cta__title">{config.cta.label}</span>
-        <button type="button" className="live-chat-cta__close" onClick={() => setOpen(false)} aria-label={t.close} title={t.close}>
+        <button ref={closeRef} type="button" className="live-chat-cta__close" onClick={() => setOpen(false)} aria-label={t.close} title={t.close}>
           −
         </button>
       </header>
 
       {enabledTabs.length > 1 ? (
-        <nav className="live-chat-cta__tabs" role="tablist">
+        <div ref={tabListRef} className="live-chat-cta__tabs" role="tablist" aria-label={config.cta.label} onKeyDown={(e) => onTabKey(e, enabledTabs)}>
           {enabledTabs.map((k) => (
-            <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? "is-active" : ""} onClick={() => setTab(k)}>
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              id={`${idPrefix}-tab-${k}`}
+              aria-selected={tab === k}
+              aria-controls={`${idPrefix}-panel`}
+              tabIndex={tab === k ? 0 : -1}
+              className={tab === k ? "is-active" : ""}
+              onClick={() => setTab(k)}
+            >
               {t[k]}
             </button>
           ))}
-        </nav>
+        </div>
       ) : null}
 
-      <div className="live-chat-cta__body">
+      <div
+        className="live-chat-cta__body"
+        id={`${idPrefix}-panel`}
+        role={enabledTabs.length > 1 ? "tabpanel" : undefined}
+        aria-labelledby={enabledTabs.length > 1 ? `${idPrefix}-tab-${tab}` : undefined}
+      >
         {tab === "chat" && config.tabs.chat ? <ChatPane api={api} frontend={frontend} greeting={config.cta.greeting} t={t} /> : null}
         {tab === "faq" && config.tabs.faq ? <FaqPane faqs={config.faqs} /> : null}
         {tab === "docs" && config.tabs.docs ? <DocsPane docs={config.docs} /> : null}

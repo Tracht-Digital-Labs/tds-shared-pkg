@@ -168,6 +168,10 @@ Every tool and every panel upload (documents, legal PDFs, profile avatar, card i
 renders this instead of a bare `<input type="file">`: click to pick, drag and drop,
 optional paste (`paste`), filtering by `accept` (dropped and pasted files too; `onReject` gets the rest).
 
+- **A refused file is never silent.** Without `onReject` the zone renders `.tds-dropzone__reject`
+  (`role="alert"`): `rejectMessage` or a German/English default by `<html lang>`, then the file names. A tool
+  that passes `onReject` owns the message itself.
+
 - **Its own entry**, so a tool island never pulls the component barrel. Tool packs declare `tds-shared` as a peer
   (`>=0.59.1 <1` since the 0.59 helpers), the site supplies it.
 - **States are data attributes**, drawn by `.tds-dropzone` in `primitives.css`: `data-page-drag` (files over the page:
@@ -196,6 +200,10 @@ the island; `usePairing` owns only the requests and their wording.
 
 `ThemeToggle`, `Avatar` (`.tds-avatar` in `primitives.css`), `FormAlert`, `ConfirmDialog`, `CookieNotice`, `LiveChatCta`,
 `ToastHost`, `Spinner`, `Skeleton`, `SkeletonText`. Their CSS lives in `base.css` so base-only consumers get it.
+
+`LiveChatCta` is a non-modal dialog: opening focuses its close button, closing (button or Escape) returns focus to
+the launcher. Its tabs follow the shared `Tabs` keyboard contract (one tab stop, ←/→/Home/End) and the body is the
+`tabpanel`. Every visitor field carries an `aria-label`; a placeholder is never the only name.
 
 ## Public pages without React: `./dom` + `client:when` (0.60)
 

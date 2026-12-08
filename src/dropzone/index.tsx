@@ -26,8 +26,14 @@ export interface FileDropZoneProps {
   paste?: boolean;
   /** Accepted files, in the order given. With `multiple` off, at most one. */
   onFiles: (files: File[]) => void;
-  /** Files that did not match `accept`. Without a handler they are dropped silently. */
+  /**
+   * Files that did not match `accept`. Without a handler the zone itself
+   * announces them (`rejectMessage`, else a German/English default chosen by
+   * `<html lang>`), so a wrong file type never fails silently.
+   */
   onReject?: (files: File[]) => void;
+  /** Prefix of the built-in rejection notice, e.g. "Dieses Format wird nicht unterstützt:". */
+  rejectMessage?: string;
   /** Extra class on the zone. */
   className?: string;
   /**
@@ -93,6 +99,13 @@ function UploadIcon() {
   );
 }
 
+/** The built-in rejection prefix in the page's language. */
+export function defaultRejectMessage(lang: string | undefined): string {
+  return (lang ?? "").toLowerCase().startsWith("en")
+    ? "This file type is not supported:"
+    : "Dieser Dateityp wird nicht unterstützt:";
+}
+
 /** "a.pdf", "a.pdf, b.pdf", "a.pdf, b.pdf, c.pdf +2". Names need no translation. */
 function summarise(names: string[]): string {
   if (names.length <= 3) return names.join(", ");
@@ -109,6 +122,7 @@ export function FileDropZone({
   paste = false,
   onFiles,
   onReject,
+  rejectMessage,
   className,
   children,
 }: FileDropZoneProps) {
@@ -116,6 +130,7 @@ export function FileDropZone({
   const [pageDrag, setPageDrag] = useState(false);
   const [dropped, setDropped] = useState(false);
   const [names, setNames] = useState<string[]>([]);
+  const [refused, setRefused] = useState<string[]>([]);
   const hintId = useId();
   const zone = useRef<HTMLDivElement>(null);
 
@@ -128,7 +143,8 @@ export function FileDropZone({
     const { onFiles: give, onReject: refuse, accept: acc, multiple: many, disabled: off } = latest.current;
     if (off || list.length === 0) return;
     const { accepted, rejected } = partitionFiles(list, acc, many);
-    if (rejected.length) refuse?.(rejected);
+    if (rejected.length && refuse) refuse(rejected);
+    setRefused(refuse ? [] : rejected.map((f) => f.name));
     if (accepted.length === 0) return;
     setNames(accepted.map((f) => f.name));
     setDropped(true);
@@ -270,6 +286,12 @@ export function FileDropZone({
         />
         {children}
       </label>
+      {refused.length > 0 && (
+        <p className="tds-dropzone__reject" role="alert">
+          {rejectMessage ?? defaultRejectMessage(typeof document === "undefined" ? undefined : document.documentElement.lang)}{" "}
+          {summarise(refused)}
+        </p>
+      )}
     </div>
   );
 }

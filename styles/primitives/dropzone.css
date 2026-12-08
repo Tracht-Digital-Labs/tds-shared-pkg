@@ -56,6 +56,14 @@
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+/* The zone's own notice for files `accept` refused (no `onReject` given). */
+.tds-dropzone__reject {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-danger);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
 /* Visually hidden but focusable: the whole zone is its label. */
 .tds-dropzone__input {
   position: absolute;
