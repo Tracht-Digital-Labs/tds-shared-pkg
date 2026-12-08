@@ -295,7 +295,39 @@ describe("pageCache rebuild", () => {
     const cache = build({ rebuildUrl: (key, origin) => `${origin}/via${key}` });
     const fetchMock = serveSelf(cache, (path) => new Response(path, { headers: HTML }));
     await control(cache, "rebuild", post({ paths: ["/x"] }));
-    expect(String(fetchMock.mock.calls[0]![0])).toBe(`${ORIGIN}/via/x`);
+    expect(String(fetchMock.mock.calls[0]![0])).toBe(`${ORIGIN}/via/x?nocache=1`);
+  });
+
+  it("requests pages from the configured public origin, not the one the control request came in on", async () => {
+    // Behind Passenger, Astro 7 hands the control route http://localhost.
+    const cache = build({ origin: "https://public.test" });
+    const fetchMock = serveSelf(cache, (path) => new Response(path, { headers: HTML }));
+    await control(cache, "rebuild", post({ paths: ["/x"] }));
+    expect(new URL(String(fetchMock.mock.calls[0]![0])).origin).toBe("https://public.test");
+  });
+
+  it("asks past the web server's stored copy and files the render under the bare path", async () => {
+    const cache = build();
+    await visit(cache, "/a").res;
+    const fetchMock = serveSelf(cache, () => new Response("neu", { headers: HTML }));
+    await control(cache, "rebuild", post({ paths: ["/a"] }));
+
+    expect(new URL(String(fetchMock.mock.calls[0]![0])).searchParams.get("nocache")).toBe("1");
+    expect(await (await visit(cache, "/a").res).text()).toBe("neu");
+  });
+
+  it("names the network cause when a page cannot be fetched", async () => {
+    const cache = build();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new TypeError("fetch failed", { cause: Object.assign(new Error("connect ECONNREFUSED 127.0.0.1:80"), { code: "ECONNREFUSED" }) });
+      }),
+    );
+    const body = (await (await control(cache, "rebuild", post({ paths: ["/x"] }))).json()) as {
+      failed: Array<{ path: string; status: string }>;
+    };
+    expect(body.failed).toEqual([{ path: "/x", status: "TypeError: fetch failed (ECONNREFUSED)" }]);
   });
 
   it("never renders more pages at once than the concurrency allows", async () => {

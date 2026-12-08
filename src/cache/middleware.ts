@@ -133,6 +133,16 @@ export interface PageCacheOptions {
    * from it, so a local run over http does not try https.
    */
   rebuildUrl?: (key: string, origin: string) => string;
+  /**
+   * The public origin a rebuild requests pages from, e.g.
+   * `https://blog.tracht-digital.de`. Set it on every deployed site.
+   *
+   * Without it the rebuild uses the origin the control request arrived on.
+   * Behind a proxy that is not the public one: Astro 7 ignores a Host header
+   * it has not been told to trust and builds `http://localhost`, where nothing
+   * listens under Passenger, so every page failed with "fetch failed".
+   */
+  origin?: string;
   /** How many pages to render at once during a rebuild. */
   concurrency?: number;
   /** Where diagnostics go. Defaults to `console`. */
@@ -238,6 +248,7 @@ export function pageCache(options: PageCacheOptions): PageCache {
     dailyRefresh = true,
     cacheKey,
     rebuildUrl,
+    origin,
     concurrency = 4,
     logger = (m: string) => console.warn(m),
   } = options;
@@ -252,7 +263,7 @@ export function pageCache(options: PageCacheOptions): PageCache {
     }
   };
 
-  const control = createControl({ store, events, currentToken, onInvalidate, alwaysPaths, rebuildUrl, concurrency });
+  const control = createControl({ store, events, currentToken, onInvalidate, alwaysPaths, rebuildUrl, origin, concurrency });
 
   /** Buffer the render, file it under `key`, and hand back a fresh response. */
   async function storeAndServe(key: string, response: Response, status: CacheStatus): Promise<Response> {

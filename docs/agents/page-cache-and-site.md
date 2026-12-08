@@ -29,6 +29,9 @@ segment, and point the store **outside** the document root (`TDS_CACHE_DIR`), si
   `_cache/` (segments starting with `_` aren't routed). Sites mount it at `/tds/cache/{action}`.
 - **A POST to it needs `Content-Type: application/json`** (`security.checkOrigin`).
 - **Resolvers may be async** (the blog looks up an article's taxonomy); a throwing resolver loses only its own event.
+- **Every deployed site passes `origin`** (its public URL). A rebuild fetches each page from it with `?nocache=1`,
+  which the site's `.htaccess` hands to Node instead of the stored file. Without `origin` it uses the control request's
+  origin, which Astro 7 turns into `http://localhost` behind Passenger: every page then failed with "fetch failed".
 - **`purge` ≠ `rebuild`.** Only `rebuild` (render, then swap atomically) is safe during an API outage; after a purge the
   fail-soft render bakes in fallbacks.
 - **A module-level memo is permanent in a server**; wire `onInvalidate` to the site's own caches.
