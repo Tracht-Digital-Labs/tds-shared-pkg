@@ -122,7 +122,11 @@ describe("shipped scripts", () => {
   const pkg = JSON.parse(readFileSync(join(__dirname, "../../package.json"), "utf8"));
 
   it("exposes the consumer scripts as bins inside the published files", () => {
-    expect(pkg.bin).toEqual({ "tds-lint-primitives": "scripts/lint-primitives.mjs", "tds-geo-audit": "scripts/geo-audit.mjs" });
+    expect(pkg.bin).toEqual({
+      "tds-lint-primitives": "scripts/lint-primitives.mjs",
+      "tds-geo-audit": "scripts/geo-audit.mjs",
+      "tds-a11y-audit": "scripts/a11y-audit.mjs",
+    });
     expect(pkg.files).toContain("scripts");
     for (const file of Object.values(pkg.bin) as string[]) {
       expect(readFileSync(join(__dirname, "../..", file), "utf8").startsWith("#!/usr/bin/env node")).toBe(true);

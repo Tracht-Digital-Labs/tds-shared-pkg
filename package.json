@@ -227,7 +227,8 @@
   },
   "bin": {
     "tds-lint-primitives": "scripts/lint-primitives.mjs",
-    "tds-geo-audit": "scripts/geo-audit.mjs"
+    "tds-geo-audit": "scripts/geo-audit.mjs",
+    "tds-a11y-audit": "scripts/a11y-audit.mjs"
   },
   "scripts": {
     "build": "tsup",

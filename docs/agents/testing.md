@@ -27,6 +27,7 @@ partial importing further.
 | `api.test.ts` | Cross-entry transport state; runtime config resolution |
 | `installer.test.ts`, `installChecks.test.ts` | Profiles, no key in generated config, list/map counting, reachability wording |
 | `releaseScripts.test.ts` | `scripts` is in `files`, every spine file exists, `app.cjs` stays CommonJS |
+| `a11yAudit.test.ts` | The `tds-a11y-audit` bin's argument contract (scheme/width matrix, WCAG tag set); the browser run itself is exercised by the sites' CI |
 | `geoAudit.test.ts` | Runs the `tds-geo-audit` bin against a site served in-process: a clean site passes, a broken one is held as a snapshot naming every failure and warning. Mutation check: 20 breakages, 20 caught |
 | `packRelease.test.ts` | Runs `pack-release.mjs` against a fake `dist/`: tree layout, startup-file fallback, release stamp, build gate by the runtime formula, refusals, and every import-scan rule. Mutation check: 24 breakages, 23 caught (the `satori` exemption needs an `npm install`) |
 | `PostCover.test.tsx` | No bare `var(--tds-flat-tint)` |

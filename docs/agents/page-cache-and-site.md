@@ -73,6 +73,10 @@ Server-side helpers the public sites used to copy; no `node:` imports; never re-
 - **Bins:** `tds-geo-audit` (each site keeps only `scripts/geo-audit.profile.mjs`, default export) and
   `tds-lint-primitives` (the union of the two allow-lists that had formed). A new allowed primitive class goes
   into `scripts/lint-primitives.mjs` here, in the same release as its CSS.
+- **`tds-a11y-audit <base> [paths] [--schemes light,dark] [--widths 1280,390]`:** axe-core at WCAG 2.2 AA in a real
+  Chrome with reduced motion, every path per scheme and width; exit 1 on any violation. `axe-core` and
+  `playwright-core` are the site's devDependencies (resolved from its cwd). Each site's CI runs it against its dev
+  server in demo mode.
 
 ## Build gate (0.55.2)
 
