@@ -115,6 +115,7 @@ describe("language paths and legal links", () => {
     expect(localizedPath("/en/x", "de")).toBe("/x");
     expect(OG_LOCALE.en).toBe("en_GB");
     expect(LEGAL_LINKS.imprint).toBe("https://tracht-digital.de/legal/impressum");
+    expect(LEGAL_LINKS.accessibility).toBe("https://tracht-digital.de/legal/barrierefreiheit");
   });
 });
 
