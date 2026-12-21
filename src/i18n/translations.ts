@@ -86,7 +86,7 @@ export const translations = {
     },
     footer: {
       slogan: "Websites, Software und Digitalisierung für Betriebe.",
-      tagline: "Aus Schwarzenbek bei Hamburg.",
+      tagline: "Aus der Nähe von Hamburg.",
       nav: "Navigation",
       contactTitle: "Kontakt",
       copyright: "© 2026 Tracht Digital Solutions. Alle Rechte vorbehalten.",
@@ -268,7 +268,7 @@ export const translations = {
     },
     footer: {
       slogan: "Websites, software and digitalization for businesses.",
-      tagline: "From Schwarzenbek near Hamburg.",
+      tagline: "From near Hamburg.",
       nav: "Navigation",
       contactTitle: "Contact",
       copyright: "© 2026 Tracht Digital Solutions. All rights reserved.",
