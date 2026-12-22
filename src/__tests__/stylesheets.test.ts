@@ -8,7 +8,7 @@ import { STYLES } from "./stylesheet";
  * import the entries by path (`@tracht-digital-labs/tds-shared/styles/base.css`),
  * so the entry names are the contract and the partials are not exported.
  */
-const ENTRIES = ["primitives.css", "base.css", "app.css", "app-shell.css"];
+const ENTRIES = ["primitives.css", "base.css", "app.css", "app-shell.css", "seasons.css"];
 
 const stripComments = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, "");
 const importsOf = (css: string) => [...css.matchAll(/^@import "\.\/([^"]+)";/gm)].map((m) => m[1] ?? "");

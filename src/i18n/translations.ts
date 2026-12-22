@@ -172,6 +172,22 @@ export const translations = {
         settings: "Dauerhaft entscheiden",
       },
     },
+    /* The holiday seasons (`./seasons`): the greeting line and the note in
+       the browser console that names the magic word. Sie, short, no promise. */
+    season: {
+      greeting: {
+        christmas: "Frohe Weihnachten und erholsame Feiertage",
+        newyear: "Einen guten Start ins neue Jahr",
+        easter: "Frohe Ostern",
+        halloween: "Happy Halloween",
+      },
+      note: {
+        christmas: "Frohe Weihnachten! Ein kleiner Tipp: Tippen Sie auf der Seite „schnee“.",
+        newyear: "Einen guten Start ins neue Jahr! Ein kleiner Tipp: Tippen Sie auf der Seite „prost“.",
+        easter: "Frohe Ostern! Ein kleiner Tipp: Tippen Sie auf der Seite „hase“.",
+        halloween: "Happy Halloween! Ein kleiner Tipp: Tippen Sie auf der Seite „buh“.",
+      },
+    },
     a11y: {
       skipToContent: "Zum Inhalt springen",
     },
@@ -348,6 +364,20 @@ export const translations = {
         body: "This content is loaded from {provider}. Doing so transmits your IP address and details about your device to {provider}.",
         load: "Load content",
         settings: "Decide permanently",
+      },
+    },
+    season: {
+      greeting: {
+        christmas: "Merry Christmas and happy holidays",
+        newyear: "A happy start to the new year",
+        easter: "Happy Easter",
+        halloween: "Happy Halloween",
+      },
+      note: {
+        christmas: "Merry Christmas! A small tip: type “snow” anywhere on the page.",
+        newyear: "A happy new year! A small tip: type “cheers” anywhere on the page.",
+        easter: "Happy Easter! A small tip: type “bunny” anywhere on the page.",
+        halloween: "Happy Halloween! A small tip: type “boo” anywhere on the page.",
       },
     },
     a11y: {

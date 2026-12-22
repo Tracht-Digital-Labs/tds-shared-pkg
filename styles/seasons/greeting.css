@@ -1,0 +1,76 @@
+/* === The greeting =================================================== */
+/* One line with the season's mark before it. Its words are generated
+   content from the element's data attributes, so no season's words sit in
+   the served HTML (what crawlers and the page cache keep); a screen reader
+   reads the line as it is shown. The host sets size and colour:
+   `--tds-season-greeting-size` (default 1em) and
+   `--tds-season-greeting-color` (default the primary colour), and is
+   responsible for the colour's contrast on its ground. */
+.tds-season-greeting {
+  display: none;
+}
+html[data-season] .tds-season-greeting {
+  display: block;
+  margin-bottom: 0.3em;
+  text-wrap: balance;
+  font-size: var(--tds-season-greeting-size, 1em);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--tds-season-greeting-color, var(--color-primary));
+}
+html[data-season="christmas"] .tds-season-greeting::after {
+  content: attr(data-christmas);
+}
+html[data-season="newyear"] .tds-season-greeting::after {
+  content: attr(data-newyear);
+}
+html[data-season="easter"] .tds-season-greeting::after {
+  content: attr(data-easter);
+}
+html[data-season="halloween"] .tds-season-greeting::after {
+  content: attr(data-halloween);
+}
+.tds-season-greeting__mark {
+  display: none;
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+}
+html[data-season="christmas"] .tds-season-greeting__mark--christmas,
+html[data-season="newyear"] .tds-season-greeting__mark--newyear,
+html[data-season="easter"] .tds-season-greeting__mark--easter,
+html[data-season="halloween"] .tds-season-greeting__mark--halloween {
+  display: inline-block;
+  margin-right: 0.35em;
+  vertical-align: -0.15em;
+  pointer-events: auto;
+}
+/* The line writes itself in from the left once, the mark turns in, and
+   turns again when pointed at. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season]:not([data-a11y-motion]) .tds-season-greeting {
+    animation: tds-season-write var(--tds-season-write) var(--tds-ease-out) var(--tds-season-entrance-delay) both;
+  }
+  html[data-season]:not([data-a11y-motion]) .tds-season-greeting__mark {
+    animation: tds-season-mark var(--tds-season-mark) var(--tds-ease-bounce-in) var(--tds-season-entrance-delay) both;
+  }
+  html[data-season]:not([data-a11y-motion]) .tds-season-greeting__mark:hover {
+    rotate: 360deg;
+    transition: rotate var(--tds-season-turn) var(--tds-ease-out);
+  }
+}
+@keyframes tds-season-write {
+  from {
+    clip-path: inset(-0.2em 100% -0.2em -0.2em);
+  }
+  to {
+    clip-path: inset(-0.2em -0.2em -0.2em -0.2em);
+  }
+}
+@keyframes tds-season-mark {
+  from {
+    rotate: -120deg;
+    scale: 0.3;
+  }
+}

@@ -1,0 +1,11 @@
+/* Seasonal themes (opt-in, `./seasons` for the script and the markup).
+   Everything hangs off `html[data-season]`, which only `seasonBootScript()`
+   writes; without it nothing here shows. */
+@import "./seasons/tokens.css";
+@import "./seasons/scene.css";
+@import "./seasons/scene-motion.css";
+@import "./seasons/sky.css";
+@import "./seasons/greeting.css";
+@import "./seasons/hat.css";
+@import "./seasons/edge.css";
+@import "./seasons/flurry.css";

@@ -98,6 +98,28 @@ leaving the DOM, siblings reflowing, shared-element glides (`layoutId`).
   clamped transition still arrives; `base.css` resets the offending transforms, reverts `scroll-behavior` and flattens
   the spinner to an even ring.
 
+## Holiday seasons (`./seasons` + `styles/seasons.css`, opt-in, 2026-12-22)
+
+Four seasons by the visitor's own date: Christmas 1–26 Dec, New Year 27 Dec–6 Jan, Easter Good Friday–Easter Monday
+(computed per year), Halloween 24–31 Oct. Promoted from the landing page when the blog, the tools site and the login
+page asked for the same.
+
+- **Decided in the browser, never on the server.** `seasonBootScript()` goes inline in `<head>` and sets
+  `html[data-season]`; a page cache keeps one page for days, so a season rendered on the server would outlive its
+  dates. The script carries the windows of last, this and next year. Under a strict CSP it needs its hash.
+  Preview: `?season=weihnachten|jahreswechsel|ostern|halloween`, `?season=aus` for none.
+- **Markup strings, CSS keyed to the attribute.** `seasonSceneMarkup({ local, sky })` (32 particles with a depth;
+  fixed under every section, or `local` inside a host with its own ground), `seasonHatMarkup()` (in the logo link,
+  which gets `tds-season-hat-host`; placed with `--tds-season-hat-x/-y/-size`), `seasonEdgeMarkup()` (a dark
+  footer's top edge; host `tds-season-edge-host`), `seasonGreetingMarkup(lang)` (words as generated content from data
+  attributes, so the served HTML carries no season; `--tds-season-greeting-size/-color`, the host owns the contrast).
+  Everything but the greeting is `aria-hidden` and takes no pointer; without a season nothing shows.
+- **Motion only where welcome:** every animation sits under `prefers-reduced-motion: no-preference` and
+  `:not([data-a11y-motion])`; loop times are `--tds-season-*` tokens. `seasons.test.ts` pins both.
+- **`mountSeasonEggs()`** listens for the season's word (`schnee`/`snow`, `prost`/`cheers`, `hase`/`bunny`,
+  `buh`/`boo`) outside form fields and sets `html[data-season-flurry]` for 6 s; a site's own figures join the hop
+  with `tds-season-hops`. Not on pages with a sign-in or payment form.
+
 ## The phone app shell (`./app` + `styles/app-shell.css`, opt-in)
 
 - **`.tds-tabbar` publishes `--tds-tabbar-lane`**; every bottom-fixed element adds it (`prefs.test.ts`), and the cookie

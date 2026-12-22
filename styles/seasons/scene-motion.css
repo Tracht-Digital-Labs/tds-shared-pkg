@@ -1,0 +1,113 @@
+/* === The scene in motion: only where motion is welcome =============== */
+/* Under reduced motion or the motion switch (`html[data-a11y-motion]`) the
+   particles stand still where they are. Each fall and sway takes its time
+   from the particle's own `--fall` / `--sway` / `--delay`, written by
+   `seasonSceneMarkup()`. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Falling things: a constant fall, a slow sway and turn on top of it. */
+  html[data-season="christmas"]:not([data-a11y-motion]) .tds-season-scene__p,
+  html[data-season="easter"]:not([data-a11y-motion]) .tds-season-scene__p,
+  html[data-season="newyear"]:not([data-a11y-motion]) .tds-season-scene__p:nth-child(n + 8),
+  html[data-season="halloween"]:not([data-a11y-motion]) .tds-season-scene__p:nth-child(n + 8) {
+    top: -3rem;
+    animation:
+      tds-season-fall var(--fall) linear var(--delay) infinite,
+      tds-season-sway var(--sway) var(--tds-ease-in-out) var(--delay) infinite alternate;
+  }
+  html[data-season="newyear"]:not([data-a11y-motion]) .tds-season-scene__p:nth-child(n + 8) {
+    animation-name: tds-season-fall, tds-season-flutter;
+    animation-duration: calc(var(--fall) * 0.8), calc(var(--sway) * 0.45);
+  }
+  html[data-season="halloween"]:not([data-a11y-motion]) .tds-season-scene__p:nth-child(n + 8) {
+    animation-name: tds-season-fall, tds-season-tumble;
+  }
+  /* Bursts: a climb, the burst, a slow drop as the sparks die. */
+  html[data-season="newyear"]:not([data-a11y-motion]) .tds-season-scene__p:nth-child(-n + 7) {
+    animation: tds-season-firework calc(var(--fall) * 0.3) var(--tds-ease-out) var(--delay) infinite;
+  }
+  /* Bats: across the page on a wavy path, wings beating. */
+  html[data-season="halloween"]:not([data-a11y-motion]) .tds-season-scene__p:nth-child(-n + 7) {
+    left: -5rem;
+    animation:
+      tds-season-fly calc(var(--fall) * 1.1) linear var(--delay) infinite,
+      tds-season-flap var(--tds-season-flap) var(--tds-ease-in-out) infinite alternate;
+  }
+}
+@keyframes tds-season-fall {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 calc(100vh + 6rem);
+  }
+}
+@keyframes tds-season-sway {
+  from {
+    transform: translateX(-0.9rem) rotate(-28deg);
+  }
+  to {
+    transform: translateX(0.9rem) rotate(28deg);
+  }
+}
+@keyframes tds-season-flutter {
+  from {
+    transform: translateX(-0.75rem) rotateZ(-25deg) rotateX(0deg);
+  }
+  to {
+    transform: translateX(0.75rem) rotateZ(25deg) rotateX(180deg);
+  }
+}
+@keyframes tds-season-tumble {
+  from {
+    transform: translateX(-1.5rem) rotate(-55deg);
+  }
+  to {
+    transform: translateX(1.5rem) rotate(50deg);
+  }
+}
+@keyframes tds-season-firework {
+  0% {
+    translate: 0 40vh;
+    scale: 0.1;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  30% {
+    translate: 0 0;
+    scale: 0.1;
+  }
+  48% {
+    scale: 1;
+    opacity: 1;
+  }
+  80%,
+  100% {
+    translate: 0 1.75rem;
+    scale: 1.08;
+    opacity: 0;
+  }
+}
+@keyframes tds-season-fly {
+  0% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 27vw -4vh;
+  }
+  50% {
+    translate: 54vw 2vh;
+  }
+  75% {
+    translate: 81vw -5vh;
+  }
+  100% {
+    translate: calc(100vw + 10rem) 1vh;
+  }
+}
+@keyframes tds-season-flap {
+  to {
+    transform: scaleY(0.45);
+  }
+}

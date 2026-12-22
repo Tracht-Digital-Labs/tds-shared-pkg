@@ -42,6 +42,9 @@ export default defineConfig({
     // Plain DOM, no React: it runs in every public layout.
     "analytics/index": "src/analytics/index.ts",
     "astro/index": "src/astro/index.ts",
+    // Holiday seasons for the public sites: date logic, boot script, markup
+    // strings and the magic word. Plain data and DOM, no React.
+    "seasons/index": "src/seasons/index.ts",
     // The `client:when` hydration directive (0.60). Its own entry because Astro
     // loads a directive by module specifier, inline in every page that uses it.
     "astro/client-when": "src/astro/clientWhen.ts",

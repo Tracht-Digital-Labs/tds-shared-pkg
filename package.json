@@ -128,6 +128,11 @@
       "import": "./dist/theme/index.js",
       "require": "./dist/theme/index.cjs"
     },
+    "./seasons": {
+      "types": "./dist/seasons/index.d.ts",
+      "import": "./dist/seasons/index.js",
+      "require": "./dist/seasons/index.cjs"
+    },
     "./dom": {
       "types": "./dist/dom/index.d.ts",
       "import": "./dist/dom/index.js",
@@ -223,7 +228,8 @@
     "./styles/page-transitions.css": "./styles/page-transitions.css",
     "./styles/surfaces/marketing.css": "./styles/surfaces/marketing.css",
     "./styles/surfaces/blog.css": "./styles/surfaces/blog.css",
-    "./styles/surfaces/panel.css": "./styles/surfaces/panel.css"
+    "./styles/surfaces/panel.css": "./styles/surfaces/panel.css",
+    "./styles/seasons.css": "./styles/seasons.css"
   },
   "bin": {
     "tds-lint-primitives": "scripts/lint-primitives.mjs",

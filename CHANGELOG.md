@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Holiday seasons for the public sites (`./seasons` + `styles/seasons.css`, opt-in).** Christmas (1–26 Dec), New Year
+  (27 Dec–6 Jan), Easter (Good Friday–Easter Monday) and Halloween (24–31 Oct), decided before the first paint by the
+  visitor's own date (`seasonBootScript`), never on the server. Markup strings for the particle scene (fixed or local,
+  with an optional visitor in the sky), the logo's hat, a dark footer's top edge and the greeting line;
+  `mountSeasonEggs()` for the magic word. Copy under `season.*` in the translations. Promoted from the landing page,
+  where the hero's figures stay local.
 - **`AnalyticsSite` includes `"freelance"`** for freelance.tracht-digital.de (the collector maps the host in
   tds-ext-analytics 0.1.7).
 - **The statistics count a page swap of Astro's ClientRouter (`astro:after-swap`) as a page view**, with fresh

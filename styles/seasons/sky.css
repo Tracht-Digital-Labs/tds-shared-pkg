@@ -1,0 +1,71 @@
+/* === A visitor crossing the sky ===================================== */
+/* Inside a scene: a sleigh with reindeer, a shooting star, a butterfly, a
+   witch on her broom, about once every 40 seconds. Only where motion is
+   welcome; otherwise it never shows. */
+.tds-season-sky {
+  display: none;
+}
+.tds-season-sky__art {
+  display: none;
+  position: absolute;
+  left: -9rem;
+  top: 16%;
+  width: clamp(6rem, 10vw, 9rem);
+  height: auto;
+}
+.tds-season-sky__rein {
+  stroke: #c9a26b;
+  stroke-width: 1.2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season]:not([data-a11y-motion]) .tds-season-sky {
+    display: block;
+  }
+  html[data-season="christmas"]:not([data-a11y-motion]) .tds-season-sky__art--christmas,
+  html[data-season="newyear"]:not([data-a11y-motion]) .tds-season-sky__art--newyear,
+  html[data-season="easter"]:not([data-a11y-motion]) .tds-season-sky__art--easter,
+  html[data-season="halloween"]:not([data-a11y-motion]) .tds-season-sky__art--halloween {
+    display: block;
+    animation: tds-season-sky var(--tds-season-sky) linear var(--tds-season-sky-delay) infinite;
+  }
+  html[data-season="newyear"]:not([data-a11y-motion]) .tds-season-sky__art--newyear {
+    top: 6%;
+    animation-name: tds-season-shooting-star;
+  }
+  html:not([data-a11y-motion]) .tds-season-sky__wing {
+    transform-origin: 50% 50%;
+    animation: tds-season-wing var(--tds-season-flutter) var(--tds-ease-in-out) infinite alternate;
+  }
+}
+@keyframes tds-season-sky {
+  0% {
+    translate: 0 0;
+  }
+  10% {
+    translate: calc(50vw + 4.5rem) -1.5rem;
+  }
+  20%,
+  100% {
+    translate: calc(100vw + 18rem) 0.5rem;
+  }
+}
+@keyframes tds-season-shooting-star {
+  0% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  4% {
+    translate: calc(70vw + 9rem) 9rem;
+    opacity: 1;
+  }
+  5%,
+  100% {
+    translate: calc(70vw + 9rem) 9rem;
+    opacity: 0;
+  }
+}
+@keyframes tds-season-wing {
+  to {
+    scale: 1 0.35;
+  }
+}
