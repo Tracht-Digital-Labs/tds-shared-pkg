@@ -194,6 +194,8 @@ export const translations = {
         easter: "wünscht Ihnen frohe Ostern",
         halloween: "wünscht Ihnen ein schaurig-schönes Halloween",
       },
+      /** A hidden figure's accessible name (`mountSeasonFinds`); nothing visible. */
+      find: "Versteckte Figur",
     },
     a11y: {
       skipToContent: "Zum Inhalt springen",
@@ -393,6 +395,7 @@ export const translations = {
         easter: "wishes you a happy Easter",
         halloween: "wishes you a spooky Halloween",
       },
+      find: "Hidden figure",
     },
     a11y: {
       skipToContent: "Skip to content",
