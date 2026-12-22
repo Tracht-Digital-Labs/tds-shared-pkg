@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Seasonal splash (`splashScript`):** in a season the navy pane carries the season's particles (three uneven
   tiled layers: snow, sparks, blossoms, embers) and the trailing pane its colour; CSS only, keyed off
   `html[data-season]`, no words.
+- **More seasonal eggs** (`./seasons`, mounted by `mountSeasonEggs()`): the tab's title carries the season's mark
+  while the tab is hidden (`mountSeasonAway`), the footer's edge plays its trick once at the page's end
+  (`mountSeasonEnd`, `html[data-season-end]`), New Year's midnight starts the flurry (`mountSeasonMidnight`,
+  `msToMidnight`), and selected text takes the season's colours (`styles/seasons/selection.css`).
 
 ### Added
 - **`seasonWishMarkup(lang)` (`./seasons`, `styles/seasons/wish.css`):** the line beside the logo that reads on from it,

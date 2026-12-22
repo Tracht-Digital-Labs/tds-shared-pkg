@@ -8,6 +8,9 @@
  */
 import { translations, type Language } from "../i18n";
 import { isSeason, type Season } from "./calendar";
+import { mountSeasonAway } from "./away";
+import { mountSeasonEnd } from "./end";
+import { mountSeasonMidnight } from "./midnight";
 
 /** The words, German and English on every site; lower case, letters only. */
 export const SEASON_WORDS: Readonly<Record<Season, readonly string[]>> = {
@@ -35,10 +38,12 @@ export function seasonConsoleNote(lang: Language, season: Season): string {
 }
 
 /**
- * Listens for the season's word on the page. Does nothing outside a season.
- * Keys typed into a form field, a select or an editable area never count.
- * Returns the cleanup. Pages with a sign-in or payment form should not
- * mount it at all.
+ * Every egg of the season on the page: the magic word, the tab's title
+ * (`away.ts`), the footer's trick at the page's end (`end.ts`) and New
+ * Year's midnight (`midnight.ts`); selected text is CSS only
+ * (`selection.css`). Does nothing outside a season. Keys typed into a form
+ * field, a select or an editable area never count. Returns the cleanup.
+ * Pages with a sign-in or payment form should not mount it at all.
  */
 export function mountSeasonEggs(root: HTMLElement = document.documentElement): () => void {
   const season = root.dataset.season;
@@ -46,6 +51,12 @@ export function mountSeasonEggs(root: HTMLElement = document.documentElement): (
   console.info(seasonConsoleNote(root.lang.startsWith("en") ? "en" : "de", season));
   let typed = "";
   let timer = 0;
+  /** The flurry: particles grow, the hat and the figures hop, for `ms`. */
+  const flurry = (ms: number) => {
+    root.setAttribute("data-season-flurry", "");
+    clearTimeout(timer);
+    timer = window.setTimeout(() => root.removeAttribute("data-season-flurry"), ms);
+  };
   const onKey = (event: KeyboardEvent) => {
     const target = event.target as HTMLElement | null;
     if (target?.closest?.("input, textarea, select, [contenteditable]")) return;
@@ -53,12 +64,16 @@ export function mountSeasonEggs(root: HTMLElement = document.documentElement): (
     typed = (typed + event.key.toLowerCase()).slice(-WORD_BUFFER);
     if (!endsWithSeasonWord(typed, season)) return;
     typed = "";
-    root.setAttribute("data-season-flurry", "");
-    clearTimeout(timer);
-    timer = window.setTimeout(() => root.removeAttribute("data-season-flurry"), FLURRY_MS);
+    flurry(FLURRY_MS);
   };
   window.addEventListener("keydown", onKey);
+  const others = [
+    mountSeasonAway(season, root.ownerDocument),
+    mountSeasonEnd(root),
+    mountSeasonMidnight(season, () => flurry(FLURRY_MS * 2)),
+  ];
   return () => {
+    for (const cleanup of others) cleanup();
     window.removeEventListener("keydown", onKey);
     clearTimeout(timer);
     root.removeAttribute("data-season-flurry");

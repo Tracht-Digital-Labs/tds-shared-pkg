@@ -1,0 +1,19 @@
+/* === Selected text ================================================== */
+/* In a season (2026-12-22, asked for: more eggs in more places) selected
+   text takes the season's colours. Each pair keeps at least 4.5:1. */
+html[data-season="christmas"] ::selection {
+  background: #c8102e;
+  color: #fff;
+}
+html[data-season="newyear"] ::selection {
+  background: #e9b455;
+  color: #1a1a1a;
+}
+html[data-season="easter"] ::selection {
+  background: #ffd3de;
+  color: #2a2140;
+}
+html[data-season="halloween"] ::selection {
+  background: #ff9a3c;
+  color: #1a0f24;
+}
