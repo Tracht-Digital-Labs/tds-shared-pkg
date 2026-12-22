@@ -42,7 +42,7 @@ html[data-season="christmas"] .tds-season-scene__p {
 html[data-season="christmas"] .tds-season-scene__p:nth-child(odd) {
   --size: calc((0.7 + var(--z) * 1) * 1rem);
   border-radius: 0;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7'/%3E%3Cpath d='m9.6 3.8 2.4 2.4 2.4-2.4M9.6 20.2l2.4-2.4 2.4 2.4M3.6 10.2l3.3-.9-.9-3.3M20.4 13.8l-3.3.9.9 3.3M3.6 13.8l3.3.9-.9 3.3M20.4 10.2l-3.3-.9.9-3.3'/%3E%3C/g%3E%3C/svg%3E")
+  mask: var(--tds-season-flake-shape)
     center / contain no-repeat;
 }
 html[data-season="christmas"] .tds-season-scene--local .tds-season-scene__p,

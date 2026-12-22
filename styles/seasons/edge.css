@@ -6,12 +6,16 @@
    Decoration only; only the egg takes the pointer, through a still,
    invisible box (`.tds-season-hit`) so the tipping lid never ends its own
    hover. */
+/* Text stays in front: the host is a stacking context of its own and the
+   edge lies on its ground, behind every line, link and field in it. */
 .tds-season-edge-host {
   position: relative;
+  isolation: isolate;
 }
 .tds-season-edge {
   display: none;
   position: absolute;
+  z-index: -1;
   inset: 0 0 auto;
   height: 4rem;
   overflow: visible;

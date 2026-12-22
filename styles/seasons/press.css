@@ -1,0 +1,94 @@
+/* === A press, in the season ========================================= */
+/* `mountSeasonPress()` sends a small burst out of a pressed button: snow,
+   confetti, blossoms, or leaves. It exists only in a season and only where
+   motion is welcome (the script never builds it otherwise), takes no
+   pointer, and stays on the button's own face, behind its label and
+   clipped to its shape: text stays in front, the button's and every line
+   around it. The script anchors a static button for the burst's time. */
+.tds-season-press-host {
+  isolation: isolate;
+}
+.tds-season-press-host--anchor {
+  position: relative;
+}
+.tds-season-press {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.tds-season-press__p {
+  --size: 0.55rem;
+  position: absolute;
+  left: calc(var(--x) - var(--size) / 2);
+  top: calc(var(--y) - var(--size) / 2);
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c, var(--color-primary));
+}
+html[data-season="christmas"] .tds-season-press__p {
+  --size: 0.85rem;
+  --c: var(--tds-season-flake, #9aa8ff);
+  border-radius: 0;
+  mask: var(--tds-season-flake-shape) center / contain no-repeat;
+}
+html[data-theme="dark"][data-season="christmas"] .tds-season-press__p {
+  --c: #fff;
+}
+html[data-season="newyear"] .tds-season-press__p {
+  aspect-ratio: 1 / 2;
+  border-radius: 1px;
+  --c: var(--color-accent-pink);
+}
+html[data-season="newyear"] .tds-season-press__p:nth-child(3n + 2) {
+  --c: #f2b84b;
+}
+html[data-season="newyear"] .tds-season-press__p:nth-child(3n) {
+  --c: #8b9cff;
+}
+html[data-season="easter"] .tds-season-press__p {
+  --size: 0.7rem;
+  border-radius: 50% 0;
+  --c: #ffc2d1;
+}
+html[data-season="easter"] .tds-season-press__p:nth-child(3n + 2) {
+  --c: #fff1a8;
+}
+html[data-season="easter"] .tds-season-press__p:nth-child(3n) {
+  --c: #bfe8c8;
+}
+html[data-season="halloween"] .tds-season-press__p {
+  --size: 0.7rem;
+  border-radius: 0 100%;
+  --c: #ff9b3d;
+}
+html[data-season="halloween"] .tds-season-press__p:nth-child(3n + 2) {
+  --c: #c2410c;
+}
+html[data-season="halloween"] .tds-season-press__p:nth-child(3n) {
+  --c: #7c5cc4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season]:not([data-a11y-motion]) .tds-season-press__p {
+    animation: tds-season-burst var(--tds-season-burst) var(--tds-ease-out) both;
+  }
+}
+@keyframes tds-season-burst {
+  from {
+    translate: 0 0;
+    scale: 0.3;
+    rotate: 0deg;
+  }
+  65% {
+    opacity: 1;
+  }
+  to {
+    translate: var(--dx) var(--dy);
+    scale: 1;
+    rotate: var(--spin);
+    opacity: 0;
+  }
+}

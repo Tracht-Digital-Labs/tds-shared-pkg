@@ -5,6 +5,15 @@
 .tds-season-hat-host {
   position: relative;
 }
+/* Text stays in front: on a wordmark set in type (`--text`) the hat sits
+   behind the letters. On a picture logo it stays on top, where it covers
+   no text. */
+.tds-season-hat-host--text {
+  isolation: isolate;
+}
+.tds-season-hat-host--text .tds-season-hat {
+  z-index: -1;
+}
 .tds-season-hat {
   display: none;
   position: absolute;
