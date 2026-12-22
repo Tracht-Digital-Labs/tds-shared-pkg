@@ -121,8 +121,10 @@ page asked for the same.
   with `tds-season-hops`. Not on pages with a sign-in or payment form.
 - **Text stays in front** (asked for, 2026-12-22): no particle, hat, edge or burst ever covers a line, a link or a
   field. The fixed scene lies under every section; a `local` scene comes **first** in its host, before every piece
-  of content (a carousel, a card), which must follow it in the markup. Hat and edge hosts are stacking contexts
-  (`isolation: isolate`) with the piece at `z-index: -1`, behind the host's letters. `seasons.test.ts` pins it.
+  of content (a carousel, a card), which must follow it in the markup. The edge host is a stacking context
+  (`isolation: isolate`) with the edge at `z-index: -1`, behind the footer's text; a wordmark set in type adds
+  `tds-season-hat-host--text` and its hat goes behind the letters (on a picture logo it stays on top).
+  `seasons.test.ts` pins it.
 - **`mountSeasonPress()`** (2026-12-22, asked for: themed animations on a press): in a season, a click on a
   `button`, `[role="button"]` or `.btn` (pointer or keyboard) sends ten of the season's particles out of it for
   `--tds-season-burst`, on the button's own face behind its label and clipped to its shape; never under reduced motion or the motion switch,

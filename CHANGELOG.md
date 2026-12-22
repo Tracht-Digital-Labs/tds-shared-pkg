@@ -13,8 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reduced motion or the motion switch, never on a disabled control.
 
 ### Changed
-- **Seasons keep text in front:** the logo's hat and the footer edge lie behind their host's letters (hosts are
-  stacking contexts, the pieces at `z-index: -1`); a local scene must come first in its host.
+- **Seasons keep text in front:** the footer edge lies behind the footer's text, and on a wordmark set in type
+  (`tds-season-hat-host--text`) the hat lies behind the letters; a local scene must come first in its host.
 - **The reindeer in the Christmas sky gallops:** jointed legs, a bounding body, a nodding head, a rocking sleigh.
 
 ### Added

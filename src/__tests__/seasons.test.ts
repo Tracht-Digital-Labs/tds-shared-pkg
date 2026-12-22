@@ -300,7 +300,7 @@ describe("the press burst", () => {
 describe("seasons.css", () => {
   it("keeps text in front: hat, edge and burst lie behind their host's content", () => {
     for (const [host, piece] of [
-      ["hat-host", "hat"],
+      ["hat-host--text", "hat-host--text \\.tds-season-hat"],
       ["edge-host", "edge"],
       ["press-host", "press"],
     ]) {
