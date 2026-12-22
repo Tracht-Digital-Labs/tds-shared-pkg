@@ -7,7 +7,8 @@
    inside a lifting parent moves 4px), so the pointer stays on it. Nothing is drawn; the design does not change.
 
    The shared controls hold here. A site adds `tds-hover-hold` to its own
-   lifting controls, or `tds-hover-hold-before` where `::after` is taken.
+   lifting controls, or `tds-hover-hold-before` where `::after` is taken (the
+   filter toggle draws its chevron there, a panel widget its glow).
    `overflow: hidden` clips the hold: such an element lifts from a parent that
    stays put instead. Fixed or absolute controls keep their position, since
    the `position` below has no specificity. */
@@ -18,12 +19,15 @@
   .cookie-notice-btn,
   .live-chat-cta__launcher,
   .tds-product-card,
+  .tds-tile--button,
   .tds-widget
 ) {
   position: relative;
 }
-:is(.tds-hover-hold, .btn, .cookie-notice-btn, .live-chat-cta__launcher, .tds-product-card):is(:hover, :active)::after,
-:is(.tds-hover-hold-before, .tds-widget):is(:hover, :active)::before {
+:is(.tds-hover-hold, .btn, .cookie-notice-btn, .live-chat-cta__launcher, .tds-product-card, .tds-tile--button):not(
+    .tds-filterbar__toggle
+  ):is(:hover, :active)::after,
+:is(.tds-hover-hold-before, .tds-widget, .tds-filterbar__toggle):is(:hover, :active)::before {
   content: "";
   position: absolute;
   inset: calc(-1 * var(--tds-hover-hold, 6px));

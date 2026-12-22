@@ -92,7 +92,8 @@ declared). The panel surface draws them too since 0.48. Blurred `--tds-shadow-*`
 **A lifted control holds its resting area** (`base/hover-hold.css`, 2026-12-22). A hover lift moves the hit area
 with the control; with the pointer at an edge or in a rounded corner it flickered between hover and rest every frame.
 While hovered or pressed, a transparent `::after` (`::before` for `.tds-widget`) covers the resting area. `.btn`,
-`.cookie-notice-btn`, the chat launcher, product cards and panel widgets hold here; a site adds `tds-hover-hold`
+`.cookie-notice-btn`, the chat launcher, product cards, tile buttons and panel widgets hold here (the filter
+toggle and widgets through `::before`, since their `::after` draws); a site adds `tds-hover-hold`
 (or `tds-hover-hold-before`) to its own lifting controls. `overflow: hidden` clips the hold: such a card lifts from a
 parent of its size that stays put. `hoverHold.test.ts` fails when a shared control lifts without a hold.
 

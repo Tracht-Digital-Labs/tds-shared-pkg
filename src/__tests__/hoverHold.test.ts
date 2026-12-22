@@ -32,11 +32,27 @@ describe("hover hold", () => {
 
   it("covers every shared control that lifts on its own hover", () => {
     const shared = ["primitives.css", "base.css", "app.css"].map(readStylesheet).join("\n");
-    const covered = [".btn", ".cookie-notice-btn", ".live-chat-cta__launcher", ".tds-product-card", ".tds-widget"];
+    const covered = [".btn", ".cookie-notice-btn", ".live-chat-cta__launcher", ".tds-product-card", ".tds-tile", ".tds-widget"];
     const lifts = selfLifts(shared);
     expect(lifts.length).toBeGreaterThan(0);
     for (const lift of lifts) {
       expect(covered.some((name) => lift.includes(name)), lift).toBe(true);
     }
+  });
+
+  it("never takes a pseudo-element a shared control already draws with", () => {
+    const shared = stripComments(["primitives.css", "base.css", "app.css", "app-shell.css"].map(readStylesheet).join("\n"));
+    const own = (name: string, pseudo: string) =>
+      [...shared.matchAll(/([^{}]+)\{[^{}]*\}/g)].some(([, selector]) => {
+        if (selector.includes("--tds-hover-hold")) return false;
+        return selector.split(",").some((part) => part.includes(name) && part.trim().endsWith(pseudo) && !/:hover|:active/.test(part));
+      });
+    for (const name of [".btn", ".cookie-notice-btn", ".live-chat-cta__launcher", ".tds-product-card", ".tds-tile--button"]) {
+      expect(own(name, "::after"), name).toBe(false);
+    }
+    expect(own(".tds-filterbar__toggle", "::after")).toBe(true);
+    expect(hold).toMatch(/\.tds-filterbar__toggle\):is\(:hover, :active\)::before/);
+    expect(own(".tds-filterbar__toggle", "::before")).toBe(false);
+    expect(own(".tds-widget", "::before")).toBe(false);
   });
 });
