@@ -131,6 +131,12 @@ page asked for the same.
   own (`end.ts`, `end.css`); in the New Year season a page open at 1 January 00:00 local time, or opened in the first
   15 minutes, starts the flurry for 12 s (`midnight.ts`). Selected text takes the season's colours at 4.5:1 or more
   (`selection.css`, CSS only).
+- **Hidden figures** (2026-12-22, asked for: figures hidden everywhere, different per site): `mountSeasonFinds({ site,
+  spots })` puts a figure into every `[data-season-find="<id>"]` whose id is in the site's `spots` list, peeking over
+  the edge `data-season-find-edge` names (`tl|tr|bl|br`). Hosts are never links or buttons (a button in a link is
+  invalid), and that edge, inside and out, has no text near it. `FIND_FIGURES` gives each site two of the season's six, none shared.
+  Found ones stay found for the tab session; all `spots` found plays the flurry twice as long. Calm: no wiggle, a find
+  disappears at once.
 - **Text stays in front** (asked for, 2026-12-22): no particle, hat, edge or burst ever covers a line, a link or a
   field. The fixed scene lies under every section; a `local` scene comes **first** in its host, before every piece
   of content (a carousel, a card), which must follow it in the markup. The edge host is a stacking context

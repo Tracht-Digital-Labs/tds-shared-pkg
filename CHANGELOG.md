@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Hidden seasonal figures** (`./seasons`: `mountSeasonFinds()`, `styles/seasons/finds.css`): a site marks hiding
+  places with `data-season-find`; in a season a small figure peeks over that edge. Six figures per season, two of
+  them per site (landing, blog, tools), none shared. A click finds it for the tab session; all of a site found plays
+  the flurry. No visible words, accessible name `season.find`.
+
 ### Fixed
 - **Hover flicker on lifted controls** (`base/hover-hold.css`): a control that lifts on hover kept losing the pointer
   at its edge or in a rounded corner and flickered every frame. While hovered or pressed, a transparent pseudo-element

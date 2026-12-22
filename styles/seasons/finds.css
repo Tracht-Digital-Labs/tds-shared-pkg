@@ -1,0 +1,72 @@
+/* === Hidden figures ================================================== */
+/* `mountSeasonFinds()` (`src/seasons/finds.ts`) puts a figure into a site's
+   hiding places in a season. It peeks over the host's edge, half outside it,
+   so it never sits on the host's text. The host gets `position: relative`
+   with no specificity, so a host that is positioned already keeps that. */
+:where(html[data-season] [data-season-find]) {
+  position: relative;
+}
+.tds-season-find {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.125rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  rotate: var(--tds-season-find-tilt, 8deg);
+}
+.tds-season-find svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.tds-season-find:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.tds-season-find[data-edge="tr"] { top: -1.1rem; right: 0.75rem; }
+.tds-season-find[data-edge="tl"] { top: -1.1rem; left: 0.75rem; --tds-season-find-tilt: -8deg; }
+.tds-season-find[data-edge="br"] { bottom: -1.1rem; right: 0.75rem; --tds-season-find-tilt: -6deg; }
+.tds-season-find[data-edge="bl"] { bottom: -1.1rem; left: 0.75rem; --tds-season-find-tilt: 6deg; }
+.tds-season-find[data-found] {
+  pointer-events: none;
+}
+/* Calm: a found figure is gone at once. */
+html[data-a11y-motion] .tds-season-find[data-found] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tds-season-find[data-found] {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-a11y-motion]) .tds-season-find {
+    transition: translate var(--tds-dur-fast) var(--tds-ease-out);
+  }
+  html:not([data-a11y-motion]) .tds-season-find:hover {
+    animation: tds-season-find-wiggle var(--tds-season-hop) var(--tds-ease-in-out) 1;
+  }
+  html:not([data-a11y-motion]) .tds-season-find[data-found] {
+    animation: tds-season-find-hop var(--tds-season-tip) var(--tds-ease-bounce-in) forwards;
+  }
+  /* The flurry (magic word, or every figure found): the figures hop along. */
+  html[data-season-flurry]:not([data-a11y-motion]) .tds-season-find:not([data-found]) {
+    animation: tds-season-find-wiggle var(--tds-season-hop) var(--tds-ease-in-out) infinite;
+  }
+}
+@keyframes tds-season-find-wiggle {
+  0%, 100% { translate: 0 0; rotate: var(--tds-season-find-tilt, 8deg); }
+  30% { translate: 0 -4px; rotate: -10deg; }
+  60% { translate: 0 -2px; rotate: 14deg; }
+}
+@keyframes tds-season-find-hop {
+  0% { translate: 0 0; scale: 1; }
+  40% { translate: 0 -1.5rem; scale: 1.25; rotate: 200deg; }
+  100% { translate: 0 -2.5rem; scale: 0; rotate: 360deg; }
+}
