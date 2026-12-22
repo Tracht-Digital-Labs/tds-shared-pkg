@@ -26,7 +26,7 @@ describe("hover hold", () => {
 
   it("holds the resting area with an invisible pseudo-element, only while hovered or pressed", () => {
     expect(hold).toMatch(/:is\(:hover, :active\)::after/);
-    expect(hold).toMatch(/inset: calc\(-1 \* var\(--tds-hover-hold, 4px\)\)/);
+    expect(hold).toMatch(/inset: calc\(-1 \* var\(--tds-hover-hold, 6px\)\)/);
     expect(hold).not.toMatch(/background|box-shadow|border:|outline/);
   });
 
