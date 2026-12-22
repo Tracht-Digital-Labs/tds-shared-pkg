@@ -125,6 +125,12 @@ page asked for the same.
 - **`mountSeasonEggs()`** listens for the season's word (`schnee`/`snow`, `prost`/`cheers`, `hase`/`bunny`,
   `buh`/`boo`) outside form fields and sets `html[data-season-flurry]` for 6 s; a site's own figures join the hop
   with `tds-season-hops`. Not on pages with a sign-in or payment form.
+- **More eggs** (2026-12-22, asked for: more of them in more places), mounted by `mountSeasonEggs()`: the tab's
+  title carries the season's mark (🎄 🥂 🐣 🎃) while the visitor is in another tab (`away.ts`); reaching the very
+  bottom of a scrolling page sets `html[data-season-end]` for 5 s, once, and the footer's edge plays its trick on its
+  own (`end.ts`, `end.css`); in the New Year season a page open at 1 January 00:00 local time, or opened in the first
+  15 minutes, starts the flurry for 12 s (`midnight.ts`). Selected text takes the season's colours at 4.5:1 or more
+  (`selection.css`, CSS only).
 - **Text stays in front** (asked for, 2026-12-22): no particle, hat, edge or burst ever covers a line, a link or a
   field. The fixed scene lies under every section; a `local` scene comes **first** in its host, before every piece
   of content (a carousel, a card), which must follow it in the markup. The edge host is a stacking context

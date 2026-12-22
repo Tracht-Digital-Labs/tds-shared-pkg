@@ -2,14 +2,19 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { translations } from "../i18n";
 import {
+  AWAY_MARK,
   SEASONS,
   SEASON_WORDS,
   easterSunday,
   endsWithSeasonWord,
   isSeason,
   PRESS_PARTICLES,
+  mountSeasonAway,
   mountSeasonEggs,
+  mountSeasonEnd,
+  mountSeasonMidnight,
   mountSeasonPress,
+  msToMidnight,
   seasonBootScript,
   seasonConsoleNote,
   seasonEdgeMarkup,
@@ -188,6 +193,62 @@ describe("the markup", () => {
     expect(seasonSceneMarkup()).toBe(seasonSceneMarkup());
     expect(seasonSceneMarkup({ local: true })).toContain('class="tds-season-scene tds-season-scene--local"');
     expect(seasonSceneMarkup().match(/tds-season-scene__p/g)).toHaveLength(32);
+  });
+
+  it("marks the tab's title while the visitor is away, and gives it back", () => {
+    document.title = "Startseite";
+    let state: DocumentVisibilityState = "visible";
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => state });
+    const cleanup = mountSeasonAway("christmas", document);
+    state = "hidden";
+    document.dispatchEvent(new Event("visibilitychange"));
+    expect(document.title).toBe(`${AWAY_MARK.christmas} Startseite`);
+    state = "visible";
+    document.dispatchEvent(new Event("visibilitychange"));
+    expect(document.title).toBe("Startseite");
+    cleanup();
+  });
+
+  it("plays the footer's trick once at the page's end, never on a page that does not scroll", async () => {
+    const root = document.documentElement;
+    Object.defineProperty(root, "scrollHeight", { configurable: true, value: 3000 });
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 800 });
+    const cleanup = mountSeasonEnd(root);
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 1000 });
+    window.dispatchEvent(new Event("scroll"));
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+    expect(root.hasAttribute("data-season-end")).toBe(false);
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 2200 });
+    window.dispatchEvent(new Event("scroll"));
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+    expect(root.hasAttribute("data-season-end")).toBe(true);
+    cleanup();
+    expect(root.hasAttribute("data-season-end")).toBe(false);
+    // A short page: the bottom is always "reached", so nothing plays.
+    Object.defineProperty(root, "scrollHeight", { configurable: true, value: 800 });
+    const short = mountSeasonEnd(root);
+    window.dispatchEvent(new Event("scroll"));
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+    expect(root.hasAttribute("data-season-end")).toBe(false);
+    short();
+  });
+
+  it("waits for New Year's midnight by the visitor's clock, only when it is near", () => {
+    expect(msToMidnight(new Date(2026, 11, 31, 23, 59, 0))).toBe(60_000);
+    expect(msToMidnight(new Date(2027, 0, 1, 0, 5, 0))).toBe(0);
+    expect(msToMidnight(new Date(2027, 0, 1, 0, 30, 0))).toBeNull();
+    expect(msToMidnight(new Date(2026, 11, 28, 12, 0, 0))).toBeNull();
+    // Only in the New Year season.
+    let calls = 0;
+    mountSeasonMidnight("christmas", () => calls++, new Date(2027, 0, 1, 0, 1, 0))();
+    expect(calls).toBe(0);
+  });
+
+  it("colours selected text in each season, and the page's end plays only by its attribute", () => {
+    const css = readStylesheet("seasons/selection.css");
+    for (const season of SEASONS) expect(css).toContain(`html[data-season="${season}"] ::selection`);
+    const end = readStylesheet("seasons/end.css");
+    expect(end).toMatch(/html\[data-season-end\]:not\(\[data-a11y-motion\]\)/);
   });
 
   it("keeps the wish beside the logo in attributes, hidden from assistive technology", () => {

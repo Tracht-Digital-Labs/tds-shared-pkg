@@ -1,0 +1,22 @@
+/* === The page's end ================================================= */
+/* `mountSeasonEggs()` sets `html[data-season-end]` for a few seconds when
+   the visitor reaches the bottom of the page (`src/seasons/end.ts`): the
+   footer's edge plays its trick once on its own. */
+html[data-season-end] .tds-season-edge__nest .tds-season-edge__shell {
+  translate: -2px -7px;
+  rotate: -32deg;
+}
+html[data-season-end] .tds-season-edge__nest .tds-season-edge__chick {
+  translate: 0 -5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season-end]:not([data-a11y-motion]) .tds-season-edge__bulb {
+    animation: tds-season-glow calc(var(--tds-season-glow) / 6) steps(1, end) 6;
+  }
+  html[data-season-end]:not([data-a11y-motion]) .tds-season-edge__streamer {
+    animation: tds-season-streamer calc(var(--tds-season-streamer) / 4) var(--tds-ease-in-out) 6 alternate;
+  }
+  html[data-season-end]:not([data-a11y-motion]) .tds-season-edge__spider {
+    animation: tds-season-spider calc(var(--tds-season-spider) / 3) var(--tds-ease-in-out) 1;
+  }
+}
