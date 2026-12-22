@@ -1,0 +1,27 @@
+/* === The magic word ================================================= */
+/* `mountSeasonEggs()` sets `html[data-season-flurry]` for a few seconds when
+   the season's word is typed: the particles grow and the logo's hat hops.
+   A site adds its own figures to the hop with `tds-season-hops`. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season]:not([data-a11y-motion]) .tds-season-scene__p {
+    transition: scale var(--tds-season-tip) var(--tds-ease-out);
+  }
+  html[data-season-flurry]:not([data-a11y-motion]) .tds-season-scene__p {
+    scale: 1.7;
+  }
+  html[data-season-flurry]:not([data-a11y-motion]) .tds-season-hops {
+    animation: tds-season-hop var(--tds-season-hop) var(--tds-ease-out) 4;
+  }
+  html[data-season-flurry]:not([data-a11y-motion]) .tds-season-hat {
+    animation: tds-season-hat-tip var(--tds-season-tip) var(--tds-ease-out) 3;
+  }
+}
+@keyframes tds-season-hop {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  40% {
+    translate: 0 -10px;
+  }
+}

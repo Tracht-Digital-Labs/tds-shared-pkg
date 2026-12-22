@@ -1,0 +1,248 @@
+/* === Along a footer's top edge ====================================== */
+/* A string of lights at Christmas that glow in turn, streamers at the new
+   year, an egg hidden in a tuft of grass at Easter (it opens for a chick
+   when pointed at), a cobweb with a spider and a pair of blinking eyes at
+   Halloween. Drawn for a dark footer. The host gets `tds-season-edge-host`.
+   Decoration only; only the egg takes the pointer, through a still,
+   invisible box (`.tds-season-hit`) so the tipping lid never ends its own
+   hover. */
+.tds-season-edge-host {
+  position: relative;
+}
+.tds-season-edge {
+  display: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4rem;
+  overflow: visible;
+  pointer-events: none;
+}
+html[data-season] .tds-season-edge {
+  display: block;
+}
+.tds-season-edge__art {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+html[data-season="christmas"] .tds-season-edge__art--christmas,
+html[data-season="newyear"] .tds-season-edge__art--newyear,
+html[data-season="easter"] .tds-season-edge__art--easter,
+html[data-season="halloween"] .tds-season-edge__art--halloween {
+  display: block;
+}
+.tds-season-hit {
+  fill: transparent;
+  pointer-events: all;
+}
+
+/* Christmas: a sagging wire with a bulb at each low point. */
+.tds-season-edge__wire {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 1.75rem;
+}
+.tds-season-edge__wire path {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.tds-season-edge__bulb {
+  --bulb: var(--color-accent-pink);
+  position: absolute;
+  left: var(--x);
+  top: 1.3rem;
+  width: 0.55rem;
+  height: 0.8rem;
+  translate: -50% 0;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--bulb);
+}
+.tds-season-edge__bulb::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.2rem;
+  width: 0.3rem;
+  height: 0.25rem;
+  translate: -50% 0;
+  border-radius: 1px;
+  background: rgb(255 255 255 / 0.5);
+}
+.tds-season-edge__bulb:nth-child(4n + 2) {
+  --bulb: #f2b84b;
+}
+.tds-season-edge__bulb:nth-child(4n + 3) {
+  --bulb: #8f9cff;
+}
+.tds-season-edge__bulb:nth-child(4n) {
+  --bulb: #4fbf7b;
+}
+
+/* New year: curled streamers hanging from the edge. */
+.tds-season-edge__streamer {
+  --ribbon: var(--color-accent-pink);
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  width: 0.9rem;
+  height: 3.5rem;
+  transform-origin: 50% 0;
+}
+.tds-season-edge__streamer path {
+  fill: none;
+  stroke: var(--ribbon);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.tds-season-edge__streamer:nth-child(3n + 2) {
+  --ribbon: #f2b84b;
+}
+.tds-season-edge__streamer:nth-child(3n) {
+  --ribbon: #8f9cff;
+}
+
+/* Easter: one egg in the grass, at the right end of the edge. */
+.tds-season-edge__nest {
+  position: absolute;
+  right: max(1.25rem, 6vw);
+  top: -2.9rem;
+  width: 5rem;
+  height: auto;
+  pointer-events: none;
+}
+.tds-season-edge__shell {
+  transform-origin: 20% 100%;
+  transform-box: fill-box;
+  transition:
+    rotate var(--tds-dur-bounce) var(--tds-ease-bounce-in),
+    translate var(--tds-dur-bounce) var(--tds-ease-bounce-in);
+}
+.tds-season-edge__chick {
+  transform-box: fill-box;
+  transition: translate var(--tds-dur-bounce) var(--tds-ease-bounce-in) var(--tds-dur-fast);
+}
+.tds-season-edge__nest:hover .tds-season-edge__shell {
+  translate: -2px -7px;
+  rotate: -32deg;
+}
+.tds-season-edge__nest:hover .tds-season-edge__chick {
+  translate: 0 -5px;
+}
+
+/* Halloween: a web in the corner, a spider on its thread, eyes in the dark.
+   The thread runs up out of sight; the edge cuts it at the footer's top. */
+.tds-season-edge__art--halloween {
+  overflow: clip;
+}
+.tds-season-edge__web {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5.5rem;
+  height: auto;
+}
+.tds-season-edge__web path {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-width: 1;
+}
+.tds-season-edge__spider {
+  position: absolute;
+  left: 7.5rem;
+  top: 0;
+  width: 1.25rem;
+}
+.tds-season-edge__spider svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.tds-season-edge__thread {
+  stroke: rgb(255 255 255 / 0.45);
+  stroke-width: 1;
+}
+.tds-season-edge__legs {
+  fill: none;
+  stroke: #9d8fd6;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.tds-season-edge__eyes {
+  position: absolute;
+  right: max(2rem, 8vw);
+  top: 1.25rem;
+  width: 2.25rem;
+  height: auto;
+  transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-a11y-motion]) .tds-season-edge__bulb {
+    animation: tds-season-glow var(--tds-season-glow) steps(1, end) infinite;
+  }
+  html:not([data-a11y-motion]) .tds-season-edge__bulb:nth-child(3n + 1) {
+    animation-delay: calc(var(--tds-season-glow) / -3);
+  }
+  html:not([data-a11y-motion]) .tds-season-edge__bulb:nth-child(3n + 2) {
+    animation-delay: calc(var(--tds-season-glow) / -1.5);
+  }
+  html:not([data-a11y-motion]) .tds-season-edge__streamer {
+    animation: tds-season-streamer var(--tds-season-streamer) var(--tds-ease-in-out) infinite alternate;
+  }
+  html:not([data-a11y-motion]) .tds-season-edge__streamer:nth-child(even) {
+    animation-delay: calc(var(--tds-season-streamer) / -2);
+  }
+  html:not([data-a11y-motion]) .tds-season-edge__spider {
+    animation: tds-season-spider var(--tds-season-spider) var(--tds-ease-in-out) infinite;
+  }
+  html:not([data-a11y-motion]) .tds-season-edge__eyes {
+    animation: tds-season-blink var(--tds-season-blink) steps(1, end) infinite;
+  }
+}
+@keyframes tds-season-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 0.45;
+  }
+  66% {
+    opacity: 0.8;
+  }
+}
+@keyframes tds-season-streamer {
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 6deg;
+  }
+}
+@keyframes tds-season-spider {
+  0%,
+  100% {
+    translate: 0 -0.5rem;
+  }
+  45%,
+  60% {
+    translate: 0 1.5rem;
+  }
+}
+@keyframes tds-season-blink {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+  46%,
+  50% {
+    scale: 1 0.1;
+  }
+  48% {
+    scale: 1 1;
+  }
+}

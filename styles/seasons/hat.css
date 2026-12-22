@@ -1,0 +1,41 @@
+/* === The logo's hat ================================================= */
+/* At a tilt on the corner of the logo. The host (the logo link) gets
+   `tds-season-hat-host` and places the hat with `--tds-season-hat-x`,
+   `--tds-season-hat-y` and `--tds-season-hat-size`. Decoration only. */
+.tds-season-hat-host {
+  position: relative;
+}
+.tds-season-hat {
+  display: none;
+  position: absolute;
+  left: var(--tds-season-hat-x, -0.125rem);
+  top: var(--tds-season-hat-y, -0.7rem);
+  width: var(--tds-season-hat-size, 1.5rem);
+  rotate: -18deg;
+  pointer-events: none;
+}
+html[data-season] .tds-season-hat {
+  display: block;
+}
+.tds-season-hat__art {
+  display: none;
+  width: 100%;
+  height: auto;
+}
+html[data-season="christmas"] .tds-season-hat__art--christmas,
+html[data-season="newyear"] .tds-season-hat__art--newyear,
+html[data-season="easter"] .tds-season-hat__art--easter,
+html[data-season="halloween"] .tds-season-hat__art--halloween {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-a11y-motion]) .tds-season-hat-host:hover .tds-season-hat {
+    animation: tds-season-hat-tip var(--tds-season-tip) var(--tds-ease-out);
+  }
+}
+@keyframes tds-season-hat-tip {
+  40% {
+    translate: 0 -0.3rem;
+    rotate: -30deg;
+  }
+}

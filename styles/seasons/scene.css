@@ -1,0 +1,158 @@
+/* === The scene ===================================================== */
+/* One layer of particles. Fixed (the default) it lies over the page's ground
+   and under every section; `--local` puts it inside a host with its own
+   ground (a hero, an artwork panel), behind the host's content. Either way it
+   takes no pointer. Solid colours only, no gradients. */
+.tds-season-scene {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+}
+html[data-season] .tds-season-scene {
+  display: block;
+}
+.tds-season-scene--local {
+  position: absolute;
+  z-index: 0;
+}
+/* A particle: depth `--z` (0 far … 1 near) sets size and strength. */
+.tds-season-scene__p {
+  --size: calc((0.4 + var(--z) * 0.85) * 1rem);
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: none;
+  width: var(--size);
+  aspect-ratio: 1;
+  opacity: calc(0.4 + var(--z) * 0.6);
+}
+
+/* Christmas: snowflakes, six-armed near the eye, soft dots further off.
+   Periwinkle on a light ground, white on dark grounds and in a local scene
+   (whose host is dark unless it sets `--tds-season-flake`). */
+html[data-season="christmas"] .tds-season-scene__p {
+  --flake: var(--tds-season-flake, #c3cbff);
+  display: block;
+  background: var(--flake);
+  border-radius: 100px;
+}
+html[data-season="christmas"] .tds-season-scene__p:nth-child(odd) {
+  --size: calc((0.7 + var(--z) * 1) * 1rem);
+  border-radius: 0;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7'/%3E%3Cpath d='m9.6 3.8 2.4 2.4 2.4-2.4M9.6 20.2l2.4-2.4 2.4 2.4M3.6 10.2l3.3-.9-.9-3.3M20.4 13.8l-3.3.9.9 3.3M3.6 13.8l3.3.9-.9 3.3M20.4 10.2l-3.3-.9.9-3.3'/%3E%3C/g%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+html[data-season="christmas"] .tds-season-scene--local .tds-season-scene__p,
+html[data-theme="dark"][data-season="christmas"] .tds-season-scene__p {
+  --flake: var(--tds-season-flake, #fff);
+}
+
+/* New year: seven bursts in two rings (pink, gold, periwinkle), and confetti.
+   The bursts are drawn with box-shadow (a drawing tool here, never a cast
+   shadow, never transitioned). */
+html[data-season="newyear"] .tds-season-scene__p:nth-child(-n + 7) {
+  --r: calc((2.6 + var(--z) * 2.4) * 1rem);
+  --spark: var(--color-accent-pink);
+  --spark-2: #f2b84b;
+  display: block;
+  top: calc(var(--y) * 0.5 + 6%);
+  width: 0.45rem;
+  border-radius: 100px;
+  opacity: 1;
+  color: var(--spark);
+  background: currentColor;
+  box-shadow:
+    0 calc(var(--r) * -1) 0 0.06rem currentColor,
+    calc(var(--r) * 0.71) calc(var(--r) * -0.71) 0 0.06rem currentColor,
+    var(--r) 0 0 0.06rem currentColor,
+    calc(var(--r) * 0.71) calc(var(--r) * 0.71) 0 0.06rem currentColor,
+    0 var(--r) 0 0.06rem currentColor,
+    calc(var(--r) * -0.71) calc(var(--r) * 0.71) 0 0.06rem currentColor,
+    calc(var(--r) * -1) 0 0 0.06rem currentColor,
+    calc(var(--r) * -0.71) calc(var(--r) * -0.71) 0 0.06rem currentColor,
+    calc(var(--r) * 0.23) calc(var(--r) * -0.55) var(--spark-2),
+    calc(var(--r) * 0.55) calc(var(--r) * -0.23) var(--spark-2),
+    calc(var(--r) * 0.55) calc(var(--r) * 0.23) var(--spark-2),
+    calc(var(--r) * 0.23) calc(var(--r) * 0.55) var(--spark-2),
+    calc(var(--r) * -0.23) calc(var(--r) * 0.55) var(--spark-2),
+    calc(var(--r) * -0.55) calc(var(--r) * 0.23) var(--spark-2),
+    calc(var(--r) * -0.55) calc(var(--r) * -0.23) var(--spark-2),
+    calc(var(--r) * -0.23) calc(var(--r) * -0.55) var(--spark-2);
+}
+html[data-season="newyear"] .tds-season-scene__p:nth-child(-n + 7):nth-child(3n + 2) {
+  --spark: #f2b84b;
+  --spark-2: #8f9cff;
+}
+html[data-season="newyear"] .tds-season-scene__p:nth-child(-n + 7):nth-child(3n + 3) {
+  --spark: #8f9cff;
+  --spark-2: var(--color-accent-pink);
+}
+html[data-season="newyear"] .tds-season-scene__p:nth-child(n + 8) {
+  --confetti: var(--color-accent-pink);
+  display: block;
+  width: calc(var(--size) * 0.45);
+  aspect-ratio: 1 / 2;
+  border-radius: 1px;
+  background: var(--confetti);
+}
+html[data-season="newyear"] .tds-season-scene__p:nth-child(n + 8):nth-child(4n + 1) {
+  --confetti: #f2b84b;
+}
+html[data-season="newyear"] .tds-season-scene__p:nth-child(n + 8):nth-child(4n + 2) {
+  --confetti: #8f9cff;
+}
+html[data-season="newyear"] .tds-season-scene__p:nth-child(n + 8):nth-child(4n + 3) {
+  --confetti: var(--color-surface-accent);
+}
+
+/* Easter: blossoms in pastel, five petals each. */
+html[data-season="easter"] .tds-season-scene__p:nth-child(-n + 26) {
+  --petal: #ffc2d1;
+  --size: calc((0.7 + var(--z) * 0.9) * 1rem);
+  display: block;
+  background: var(--petal);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Ccircle cx='12' cy='6' r='4.6'/%3E%3Ccircle cx='17.7' cy='10.1' r='4.6'/%3E%3Ccircle cx='15.5' cy='16.9' r='4.6'/%3E%3Ccircle cx='8.5' cy='16.9' r='4.6'/%3E%3Ccircle cx='6.3' cy='10.1' r='4.6'/%3E%3C/g%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+html[data-season="easter"] .tds-season-scene__p:nth-child(3n + 2) {
+  --petal: #fff0b3;
+}
+html[data-season="easter"] .tds-season-scene__p:nth-child(3n + 3) {
+  --petal: #d9ddff;
+}
+
+/* Halloween: bats crossing, and autumn leaves. Night colour on a light
+   ground, orange on the dark page. */
+html[data-season="halloween"] .tds-season-scene__p:nth-child(-n + 7) {
+  --bat: var(--tds-season-bat, #2a2140);
+  display: block;
+  width: calc((2.2 + var(--z) * 2.2) * 1rem);
+  aspect-ratio: 2 / 1;
+  top: calc(var(--y) * 0.7 + 4%);
+  background: var(--bat);
+  clip-path: polygon(
+    0% 18%, 12% 28%, 24% 20%, 35% 38%, 44% 30%, 47% 14%, 50% 25%, 53% 14%, 56% 30%,
+    65% 38%, 76% 20%, 88% 28%, 100% 18%, 93% 50%, 81% 44%, 71% 60%, 61% 54%, 50% 78%,
+    39% 54%, 29% 60%, 19% 44%, 7% 50%
+  );
+}
+html[data-theme="dark"][data-season="halloween"] .tds-season-scene__p:nth-child(-n + 7) {
+  --bat: var(--tds-season-bat, #ff9b3d);
+}
+html[data-season="halloween"] .tds-season-scene__p:nth-child(n + 8):nth-child(-n + 26) {
+  --leaf: #e07a1f;
+  --size: calc((0.8 + var(--z) * 1) * 1rem);
+  display: block;
+  background: var(--leaf);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c4 3 8 6 8 11a8 8 0 0 1-7 7.9V23h-2v-2.1A8 8 0 0 1 4 13c0-5 4-8 8-11z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+html[data-season="halloween"] .tds-season-scene__p:nth-child(n + 8):nth-child(3n) {
+  --leaf: #b5541a;
+}
+html[data-season="halloween"] .tds-season-scene__p:nth-child(n + 8):nth-child(3n + 1) {
+  --leaf: #f2b84b;
+}

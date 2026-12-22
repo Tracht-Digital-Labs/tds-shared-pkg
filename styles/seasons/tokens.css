@@ -1,0 +1,18 @@
+/* The seasons' loop and entrance times. A loop is slow on purpose: the
+   scene is decoration and must never pull the eye off the content. */
+:root {
+  --tds-season-flap: 320ms;
+  --tds-season-flutter: 350ms;
+  --tds-season-hop: 600ms;
+  --tds-season-tip: 700ms;
+  --tds-season-turn: 800ms;
+  --tds-season-mark: 900ms;
+  --tds-season-write: 1100ms;
+  --tds-season-entrance-delay: 450ms;
+  --tds-season-glow: 2400ms;
+  --tds-season-streamer: 3200ms;
+  --tds-season-blink: 5000ms;
+  --tds-season-spider: 7000ms;
+  --tds-season-sky: 40s;
+  --tds-season-sky-delay: 5s;
+}

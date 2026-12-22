@@ -38,7 +38,7 @@ npm run test:run     # vitest; design.test.ts guards the CSS contracts
 | [docs/agents/architecture.md](docs/agents/architecture.md) | Adding an entry point, changing the build, the API transport, data cache, release scripts or publishing |
 | [docs/agents/design-system.md](docs/agents/design-system.md) | Changing tokens, surfaces, primitives, decoration, colour roles, shadows or the panel surface |
 | [docs/agents/components.md](docs/agents/components.md) | Changing shared islands, feedback primitives, dialogs, menus, the site bar or the account menu |
-| [docs/agents/theme-motion-app.md](docs/agents/theme-motion-app.md) | Touching the theme bootstrap, prefs, motion, reduced motion, the phone app shell or PWA |
+| [docs/agents/theme-motion-app.md](docs/agents/theme-motion-app.md) | Touching the theme bootstrap, prefs, motion, reduced motion, the holiday seasons, the phone app shell or PWA |
 | [docs/agents/page-cache-and-site.md](docs/agents/page-cache-and-site.md) | Touching `src/cache/` or `src/site/` |
 | [docs/agents/installer.md](docs/agents/installer.md) | Touching `src/install/` or `tds-runtime.json` handling |
 | [docs/agents/content-and-schemas.md](docs/agents/content-and-schemas.md) | Changing i18n copy, blog blocks or card blocks |
