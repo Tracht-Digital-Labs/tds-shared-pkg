@@ -25,8 +25,11 @@ describe("hover hold", () => {
   });
 
   it("holds the resting area with an invisible pseudo-element, only while hovered or pressed", () => {
-    expect(hold).toMatch(/:is\(:hover, :active\)::after/);
-    expect(hold).toMatch(/inset: calc\(-1 \* var\(--tds-hover-hold, 6px\)\)/);
+    expect(hold).toMatch(/:hover:not\(:active\)::after/);
+    expect(hold).toMatch(/:active::after/);
+    // Lifted up-left: reach right and down only; pressed down-right: up and left only.
+    expect(hold).toMatch(/inset: 0 calc\(-1 \* var\(--tds-hover-hold, 6px\)\) calc\(-1 \* var\(--tds-hover-hold, 6px\)\) 0;/);
+    expect(hold).toMatch(/inset: calc\(-1 \* var\(--tds-hover-hold, 6px\)\) 0 0 calc\(-1 \* var\(--tds-hover-hold, 6px\)\);/);
     expect(hold).not.toMatch(/background|box-shadow|border:|outline/);
   });
 
@@ -51,7 +54,7 @@ describe("hover hold", () => {
       expect(own(name, "::after"), name).toBe(false);
     }
     expect(own(".tds-filterbar__toggle", "::after")).toBe(true);
-    expect(hold).toMatch(/\.tds-filterbar__toggle\):is\(:hover, :active\)::before/);
+    expect(hold).toMatch(/\.tds-filterbar__toggle\):hover:not\(:active\)::before/);
     expect(own(".tds-filterbar__toggle", "::before")).toBe(false);
     expect(own(".tds-widget", "::before")).toBe(false);
   });
