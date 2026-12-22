@@ -6,7 +6,7 @@ const stripComments = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, "");
 /** Selectors of rules that move an element on its own `:hover`. */
 function selfLifts(css: string): string[] {
   const lifts: string[] = [];
-  for (const [, selector, body] of stripComments(css).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+  for (const [, selector = "", body = ""] of stripComments(css).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     // A rotation in place (a close cross) keeps its box; a move does not.
     if (!/translate\s*:\s*(?!none)|transform\s*:[^;]*translate/.test(body)) continue;
     for (const part of selector.split(/,(?![^(]*\))/)) {
@@ -46,7 +46,7 @@ describe("hover hold", () => {
   it("never takes a pseudo-element a shared control already draws with", () => {
     const shared = stripComments(["primitives.css", "base.css", "app.css", "app-shell.css"].map(readStylesheet).join("\n"));
     const own = (name: string, pseudo: string) =>
-      [...shared.matchAll(/([^{}]+)\{[^{}]*\}/g)].some(([, selector]) => {
+      [...shared.matchAll(/([^{}]+)\{[^{}]*\}/g)].some(([, selector = ""]) => {
         if (selector.includes("--tds-hover-hold")) return false;
         return selector.split(",").some((part) => part.includes(name) && part.trim().endsWith(pseudo) && !/:hover|:active/.test(part));
       });
