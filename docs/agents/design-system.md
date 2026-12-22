@@ -89,6 +89,13 @@ into it with `translate`. Dark tones re-declare them with black ink (a `var()` i
 declared). The panel surface draws them too since 0.48. Blurred `--tds-shadow-*` / `--tds-elevation-*` are unchanged.
 **Nothing transitions `box-shadow`**; the panel's hover elevation is an `opacity` fade on a pseudo-element.
 
+**A lifted control holds its resting area** (`base/hover-hold.css`, 2026-12-22). A hover lift moves the hit area
+with the control; with the pointer at an edge or in a rounded corner it flickered between hover and rest every frame.
+While hovered or pressed, a transparent `::after` (`::before` for `.tds-widget`) covers the resting area. `.btn`,
+`.cookie-notice-btn`, the chat launcher, product cards and panel widgets hold here; a site adds `tds-hover-hold`
+(or `tds-hover-hold-before`) to its own lifting controls. `overflow: hidden` clips the hold: such a card lifts from a
+parent of its size that stays put. `hoverHold.test.ts` fails when a shared control lifts without a hold.
+
 **Form controls are pressed in, never lifted.** Text fields, selects, checkboxes, radios, search fields and switch
 tracks draw their depth inside the box (`--tds-shadow-inset`, own `--tds-inset-ink` on dark grounds); the outer
 `--tds-shadow-hard*` offset is for boxes and buttons only. `design.test.ts` fails on an outer shadow on a control rule.

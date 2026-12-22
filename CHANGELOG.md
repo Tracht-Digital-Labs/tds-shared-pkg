@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Hover flicker on lifted controls** (`base/hover-hold.css`): a control that lifts on hover kept losing the pointer
+  at its edge or in a rounded corner and flickered every frame. While hovered or pressed, a transparent pseudo-element
+  now holds its resting area. Built in for `.btn`, `.cookie-notice-btn`, the chat launcher, `.tds-product-card` and
+  `.tds-widget`; sites mark their own lifting controls with `tds-hover-hold` (or `tds-hover-hold-before`). No visual change.
+
 ### Added
 - **Seasonal splash (`splashScript`):** in a season the navy pane carries the season's particles (three uneven
   tiled layers: snow, sparks, blossoms, embers) and the trailing pane its colour; CSS only, keyed off
