@@ -18,6 +18,7 @@ import {
   seasonOn,
   seasonPressBurst,
   seasonSceneMarkup,
+  seasonWishMarkup,
   seasonWindows,
 } from "../seasons";
 import { readStylesheet } from "./stylesheet";
@@ -105,6 +106,10 @@ describe("the copy", () => {
         expect(greeting.length, `${lang} ${season}`).toBeLessThanOrEqual(48);
         expect(greeting).not.toMatch(/\b(du|dir|dein|euch)\b/i);
         expect(seasonConsoleNote(lang, season)).not.toMatch(/\b(du|dir|dein|euch)\b/i);
+        // The wish reads on from the logo: "Tracht Digital Solutions wünscht Ihnen …".
+        const wish = translations[lang].season.wish[season];
+        expect(wish).toMatch(lang === "de" ? /^wünscht Ihnen / : /^wishes you /);
+        expect(wish.length, `${lang} ${season}`).toBeLessThanOrEqual(48);
       }
     }
   });
@@ -183,6 +188,17 @@ describe("the markup", () => {
     expect(seasonSceneMarkup()).toBe(seasonSceneMarkup());
     expect(seasonSceneMarkup({ local: true })).toContain('class="tds-season-scene tds-season-scene--local"');
     expect(seasonSceneMarkup().match(/tds-season-scene__p/g)).toHaveLength(32);
+  });
+
+  it("keeps the wish beside the logo in attributes, hidden from assistive technology", () => {
+    const host = document.createElement("div");
+    host.innerHTML = seasonWishMarkup("de");
+    const wish = host.firstElementChild!;
+    expect(host.textContent).toBe("");
+    expect(wish.getAttribute("aria-hidden")).toBe("true");
+    for (const season of SEASONS) {
+      expect(wish.getAttribute(`data-${season}`)).toBe(translations.de.season.wish[season]);
+    }
   });
 
   it("keeps the greeting's words out of the text, in attributes only", () => {
@@ -312,7 +328,7 @@ describe("seasons.css", () => {
   });
 
   it("shows nothing without a season", () => {
-    for (const block of ["scene", "hat", "edge", "greeting", "sky"]) {
+    for (const block of ["scene", "hat", "edge", "greeting", "sky", "wish"]) {
       expect(css).toMatch(new RegExp(`\\.tds-season-${block}\\s*\\{[^}]*display:\\s*none`));
     }
   });

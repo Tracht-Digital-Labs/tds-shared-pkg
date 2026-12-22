@@ -187,6 +187,13 @@ export const translations = {
         easter: "Frohe Ostern! Ein kleiner Tipp: Tippen Sie auf der Seite „hase“.",
         halloween: "Happy Halloween! Ein kleiner Tipp: Tippen Sie auf der Seite „buh“.",
       },
+      /** Beside the logo: "[Logo] wünscht Ihnen …". */
+      wish: {
+        christmas: "wünscht Ihnen frohe Weihnachten",
+        newyear: "wünscht Ihnen einen guten Rutsch",
+        easter: "wünscht Ihnen frohe Ostern",
+        halloween: "wünscht Ihnen ein schaurig-schönes Halloween",
+      },
     },
     a11y: {
       skipToContent: "Zum Inhalt springen",
@@ -378,6 +385,13 @@ export const translations = {
         newyear: "A happy new year! A small tip: type “cheers” anywhere on the page.",
         easter: "Happy Easter! A small tip: type “bunny” anywhere on the page.",
         halloween: "Happy Halloween! A small tip: type “boo” anywhere on the page.",
+      },
+      /** Beside the logo: "[Logo] wishes you …". */
+      wish: {
+        christmas: "wishes you a merry Christmas",
+        newyear: "wishes you a happy new year",
+        easter: "wishes you a happy Easter",
+        halloween: "wishes you a spooky Halloween",
       },
     },
     a11y: {

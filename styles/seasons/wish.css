@@ -1,0 +1,27 @@
+/* === The wish beside the logo ======================================= */
+/* "[Logo] wünscht Ihnen frohe Weihnachten": one line in the logo's colour,
+   right of it, only in a season. Its words are generated content from the
+   data attributes. The host places it and hides it where the bar is tight. */
+.tds-season-wish {
+  display: none;
+}
+html[data-season] .tds-season-wish {
+  display: inline-block;
+  font-size: var(--tds-season-wish-size, 0.8125rem);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--tds-season-wish-color, var(--color-primary));
+}
+html[data-season="christmas"] .tds-season-wish::after {
+  content: attr(data-christmas);
+}
+html[data-season="newyear"] .tds-season-wish::after {
+  content: attr(data-newyear);
+}
+html[data-season="easter"] .tds-season-wish::after {
+  content: attr(data-easter);
+}
+html[data-season="halloween"] .tds-season-wish::after {
+  content: attr(data-halloween);
+}
