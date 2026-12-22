@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **`seasonWishMarkup(lang)` (`./seasons`, `styles/seasons/wish.css`):** the line beside the logo that reads on from it,
+  „[Logo] wünscht Ihnen frohe Weihnachten“ / „… wishes you a merry Christmas“, per season under `season.wish.*`;
+  generated content from data attributes, `aria-hidden` (the greeting already says it); size and colour via
+  `--tds-season-wish-size/-color`.
+
+### Added
 - **`mountSeasonPress()` (`./seasons`, `styles/seasons/press.css`):** in a season a button press sends a small burst
   of the season's particles (snow, confetti, blossoms, leaves) across the button's face, behind its label and
   clipped to its shape; never under

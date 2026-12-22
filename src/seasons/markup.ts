@@ -112,6 +112,17 @@ const MARKS: Record<(typeof SEASONS)[number], string> = {
 const escapeAttr = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 /**
+ * The wish beside the logo, read with it: "[Logo] wünscht Ihnen frohe
+ * Weihnachten". Words as data attributes shown as generated content, like
+ * the greeting; `aria-hidden`, since the greeting already says it.
+ */
+export function seasonWishMarkup(lang: Language): string {
+  const words = translations[lang].season.wish;
+  const data = SEASONS.map((s) => `data-${s}="${escapeAttr(words[s])}"`).join(" ");
+  return `<span class="tds-season-wish" aria-hidden="true" ${data}></span>`;
+}
+
+/**
  * The greeting line with the season's mark. `tag` is the element; inside a
  * heading use `span` (it is set as a block). The words are data attributes
  * shown as generated content, never text in the HTML.

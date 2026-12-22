@@ -112,7 +112,9 @@ page asked for the same.
   fixed under every section, or `local` inside a host with its own ground), `seasonHatMarkup()` (in the logo link,
   which gets `tds-season-hat-host`; placed with `--tds-season-hat-x/-y/-size`), `seasonEdgeMarkup()` (a dark
   footer's top edge; host `tds-season-edge-host`), `seasonGreetingMarkup(lang)` (words as generated content from data
-  attributes, so the served HTML carries no season; `--tds-season-greeting-size/-color`, the host owns the contrast).
+  attributes, so the served HTML carries no season; `--tds-season-greeting-size/-color`, the host owns the contrast),
+  `seasonWishMarkup(lang)` (beside the logo, read on from it: „wünscht Ihnen frohe Weihnachten“; `aria-hidden`;
+  `--tds-season-wish-size/-color`, the host places it and hides it where the bar is tight).
   Everything but the greeting is `aria-hidden` and takes no pointer; without a season nothing shows.
 - **Motion only where welcome:** every animation sits under `prefers-reduced-motion: no-preference` and
   `:not([data-a11y-motion])`; loop times are `--tds-season-*` tokens. `seasons.test.ts` pins both.
