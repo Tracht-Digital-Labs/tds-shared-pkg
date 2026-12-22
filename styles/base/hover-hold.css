@@ -1,0 +1,50 @@
+/* === Hover hold (2026-12-22) =========================================
+   A control that lifts on hover carries its own hit area with it. With the
+   pointer near an edge, or in a rounded corner, the lift moves the edge away:
+   hover ends, the control drops back under the pointer, hover starts again,
+   every frame. While a control is hovered or pressed, a transparent
+   pseudo-element holds its resting area (up to 6px on the side it moved away
+   from, square corners: a lift inside a lifting parent moves 4px), so the
+   pointer stays on it. Nothing is drawn; the design does not change.
+
+   The shared controls hold here. A site adds `tds-hover-hold` to its own
+   lifting controls, or `tds-hover-hold-before` where `::after` is taken (the
+   filter toggle draws its chevron there, a panel widget its glow).
+   `overflow: hidden` clips the hold: such an element lifts from a parent that
+   stays put instead. Fixed or absolute controls keep their position, since
+   the `position` below has no specificity. */
+:where(
+  .tds-hover-hold,
+  .tds-hover-hold-before,
+  .btn,
+  .cookie-notice-btn,
+  .live-chat-cta__launcher,
+  .tds-product-card,
+  .tds-tile,
+  .tds-widget
+) {
+  position: relative;
+}
+/* Lifted, the control moved up and left: the hold reaches right and down,
+   back over the resting area, and never over a neighbour above or before it.
+   Pressed, it moved down and right: the hold reaches up and left. */
+:is(.tds-hover-hold, .btn, .cookie-notice-btn, .live-chat-cta__launcher, .tds-product-card, .tds-tile):not(
+    .tds-filterbar__toggle
+  ):hover:not(:active)::after,
+:is(.tds-hover-hold-before, .tds-widget, .tds-filterbar__toggle):hover:not(:active)::before,
+:is(.tds-hover-hold, .btn, .cookie-notice-btn, .live-chat-cta__launcher, .tds-product-card, .tds-tile):not(
+    .tds-filterbar__toggle
+  ):active::after,
+:is(.tds-hover-hold-before, .tds-widget, .tds-filterbar__toggle):active::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--tds-hover-hold, 6px)) calc(-1 * var(--tds-hover-hold, 6px)) 0;
+  z-index: -1;
+  border-radius: 0;
+}
+:is(.tds-hover-hold, .btn, .cookie-notice-btn, .live-chat-cta__launcher, .tds-product-card, .tds-tile):not(
+    .tds-filterbar__toggle
+  ):active::after,
+:is(.tds-hover-hold-before, .tds-widget, .tds-filterbar__toggle):active::before {
+  inset: calc(-1 * var(--tds-hover-hold, 6px)) 0 0 calc(-1 * var(--tds-hover-hold, 6px));
+}
