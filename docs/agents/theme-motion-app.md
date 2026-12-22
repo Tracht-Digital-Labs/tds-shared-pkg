@@ -55,7 +55,11 @@ with a bordeaux pane trailing it, then both are removed. **When** (2026-12-07): 
 per 30 days per browser (`localStorage["tds-splash"]`, the time it was shown; deleted on the next load after the
 consent is withdrawn). A site that wants the 30 days must offer `functional` in its banner. A
 layer on top: nothing underneath is hidden. Off under reduced motion, `html[data-a11y-motion]` and
-`html[data-no-splash]` (set it on embeds and previews). Tests: `splash.test.ts`.
+`html[data-no-splash]` (set it on embeds and previews). **In a season** (2026-12-22, asked for): CSS keyed off
+`html[data-season]` only, so the order against `seasonBootScript` does not matter: three tiled particle layers of
+uneven sizes on the navy pane (snow falling, gold and pink sparks rising, pastel blossoms drifting, embers rising),
+under the words and lifted with the pane; the trailing pane in the season's colour (gold, green, orange; bordeaux at
+Christmas). No greeting on the splash. Tests: `splash.test.ts`.
 
 ## `applyThemePreference` (`./theme`): the only write path
 
