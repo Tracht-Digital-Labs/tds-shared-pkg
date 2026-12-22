@@ -23,6 +23,64 @@ export const SPLASH_FADE_MS = 800;
 const EASE_OUT = "cubic-bezier(.16,1,.3,1)";
 const EASE_CURTAIN = "cubic-bezier(.7,0,.2,1)";
 
+/**
+ * The season on the splash (2026-12-22, asked for): particles on the navy
+ * pane and the trailing pane in the season's colour. Only CSS keyed off
+ * `html[data-season]`, so it does not matter whether the season boot script
+ * runs before or after this one, and a frontend without seasons shows the
+ * plain splash. The particles are three tiled layers of uneven sizes on the
+ * navy pane (`u`), so no grid shows: under the words, and lifted away with
+ * the pane by the curtain. No words.
+ */
+interface SplashSeason {
+  /** Colour and radius (px) of the dot in each of the three layers. */
+  dots: readonly [string, number][];
+  /** Movement per loop as a share of each tile: x, y (negative y rises). */
+  dir: readonly [number, number];
+  ms: number;
+  /** The trailing pane's colour, where it is not the brand's bordeaux. */
+  trail?: string;
+}
+/** Tile sizes, deliberately not multiples of each other. */
+const TILES = [
+  [173, 151],
+  [251, 233],
+  [331, 307],
+] as const;
+/** Where each layer's dot sits in its tile. */
+const SPOTS = ["31% 23%", "72% 61%", "13% 83%"] as const;
+
+const SPLASH_SEASONS: Record<string, SplashSeason> = {
+  // Snow falling.
+  christmas: { dots: [["#fff", 2.2], ["rgba(255,255,255,.85)", 3.4], ["rgba(255,255,255,.7)", 4.6]], dir: [0.1, 1], ms: 6000 },
+  // Gold and pink sparks rising.
+  newyear: { dots: [["#e9b455", 2.6], ["#ff7a9c", 3.2], ["#fff3c4", 2]], dir: [0, -1], ms: 4600, trail: "#c99a3c" },
+  // Pastel blossoms drifting down and across.
+  easter: { dots: [["#f9c6d3", 3.6], ["#cfe8b0", 4.2], ["#fde7a0", 3.4]], dir: [0.35, 1], ms: 7600, trail: "#5f8f45" },
+  // Embers rising.
+  halloween: { dots: [["#ff9a3c", 2.6], ["#b07cd8", 3.2], ["#ffc06b", 2]], dir: [-0.1, -1], ms: 5200, trail: "#d9661f" },
+};
+
+const layers = (season: SplashSeason): string =>
+  season.dots
+    .map(([colour, r], i) => `radial-gradient(circle at ${SPOTS[i]},${colour} 0 ${r}px,transparent ${r + 0.6}px)`)
+    .join(",");
+/** One whole tile per loop in each layer, so the loop has no seam. */
+const drift = (season: SplashSeason): string =>
+  TILES.map(([w, h]) => `${Math.round(season.dir[0] * w)}px ${Math.round(season.dir[1] * h)}px`).join(",");
+
+const SEASON_CSS: string[] = [
+  "#tds-splash>u::before{content:\"\";position:absolute;inset:0;pointer-events:none;display:none;",
+  `background-size:${TILES.map(([w, h]) => `${w}px ${h}px`).join(",")}}`,
+  "html[data-season] #tds-splash>u::before{display:block}",
+  ...Object.entries(SPLASH_SEASONS).flatMap(([name, season]) => [
+    `html[data-season=${name}] #tds-splash>u::before{background-image:${layers(season)};`,
+    `animation:tds-splash-${name} ${season.ms}ms linear infinite}`,
+    `@keyframes tds-splash-${name}{from{background-position:0 0,0 0,0 0}to{background-position:${drift(season)}}}`,
+    ...(season.trail ? [`html[data-season=${name}] #tds-splash>s{background:${season.trail}}`] : []),
+  ]),
+];
+
 const CSS = [
   "#tds-splash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;color:#fff}",
   "#tds-splash.is-out{pointer-events:none}",
@@ -57,6 +115,7 @@ const CSS = [
   "#tds-splash>span>i>i:nth-child(3){width:.68em;background:#e9b455;animation-delay:700ms}",
   "@keyframes tds-splash-draw{from{transform:scaleX(0)}to{transform:none}}",
   "html.tds-splash-lock{overflow:hidden}",
+  ...SEASON_CSS,
 ].join("");
 
 /**

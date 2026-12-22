@@ -64,6 +64,20 @@ describe("splashScript (2026-12-02)", () => {
     expect(sessionStorage.getItem(SPLASH_SESSION_KEY)).toBe("1");
   });
 
+  it("wears the season on the navy pane, under the words, and only in a season", () => {
+    const css = splashScript;
+    for (const season of ["christmas", "newyear", "easter", "halloween"]) {
+      expect(css, season).toContain(`html[data-season=${season}] #tds-splash>u::before{background-image:`);
+      expect(css, season).toContain(`@keyframes tds-splash-${season}`);
+    }
+    // On the pane the curtain lifts, never over the words, and off without a season.
+    expect(css).toContain("#tds-splash>u::before{content:");
+    expect(css).toMatch(/#tds-splash>u::before\{[^}]*display:none/);
+    expect(css).toContain("html[data-season] #tds-splash>u::before{display:block}");
+    // No greeting on the splash: the wish stands by the logo only.
+    expect(css).not.toMatch(/data-christmas|Weihnachten|Christmas/);
+  });
+
   it("does not come back on a reload in the same tab", () => {
     run();
     layer()?.remove();

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Seasonal splash (`splashScript`):** in a season the navy pane carries the season's particles (three uneven
+  tiled layers: snow, sparks, blossoms, embers) and the trailing pane its colour; CSS only, keyed off
+  `html[data-season]`, no words.
+
+### Added
 - **`seasonWishMarkup(lang)` (`./seasons`, `styles/seasons/wish.css`):** the line beside the logo that reads on from it,
   „[Logo] wünscht Ihnen frohe Weihnachten“ / „… wishes you a merry Christmas“, per season under `season.wish.*`;
   generated content from data attributes, `aria-hidden` (the greeting already says it); size and colour via
