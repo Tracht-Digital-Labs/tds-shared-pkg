@@ -19,12 +19,12 @@
   .cookie-notice-btn,
   .live-chat-cta__launcher,
   .tds-product-card,
-  .tds-tile--button,
+  .tds-tile,
   .tds-widget
 ) {
   position: relative;
 }
-:is(.tds-hover-hold, .btn, .cookie-notice-btn, .live-chat-cta__launcher, .tds-product-card, .tds-tile--button):not(
+:is(.tds-hover-hold, .btn, .cookie-notice-btn, .live-chat-cta__launcher, .tds-product-card, .tds-tile):not(
     .tds-filterbar__toggle
   ):is(:hover, :active)::after,
 :is(.tds-hover-hold-before, .tds-widget, .tds-filterbar__toggle):is(:hover, :active)::before {

@@ -47,7 +47,7 @@ describe("hover hold", () => {
         if (selector.includes("--tds-hover-hold")) return false;
         return selector.split(",").some((part) => part.includes(name) && part.trim().endsWith(pseudo) && !/:hover|:active/.test(part));
       });
-    for (const name of [".btn", ".cookie-notice-btn", ".live-chat-cta__launcher", ".tds-product-card", ".tds-tile--button"]) {
+    for (const name of [".btn", ".cookie-notice-btn", ".live-chat-cta__launcher", ".tds-product-card", ".tds-tile"]) {
       expect(own(name, "::after"), name).toBe(false);
     }
     expect(own(".tds-filterbar__toggle", "::after")).toBe(true);
