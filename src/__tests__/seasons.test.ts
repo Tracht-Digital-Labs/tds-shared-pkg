@@ -7,13 +7,16 @@ import {
   easterSunday,
   endsWithSeasonWord,
   isSeason,
+  PRESS_PARTICLES,
   mountSeasonEggs,
+  mountSeasonPress,
   seasonBootScript,
   seasonConsoleNote,
   seasonEdgeMarkup,
   seasonGreetingMarkup,
   seasonHatMarkup,
   seasonOn,
+  seasonPressBurst,
   seasonSceneMarkup,
   seasonWindows,
 } from "../seasons";
@@ -193,7 +196,121 @@ describe("the markup", () => {
   });
 });
 
+describe("the reindeer", () => {
+  const sky = seasonSceneMarkup({ sky: true });
+
+  it("has four jointed legs, two front and two back, a head and a sleigh of its own", () => {
+    expect(sky.match(/tds-season-sky__leg--front/g)).toHaveLength(2);
+    expect(sky.match(/tds-season-sky__leg--back/g)).toHaveLength(2);
+    // Each leg bends at the knee: hip, knee, hoof.
+    for (const leg of sky.matchAll(/class="tds-season-sky__leg[^"]*" d="(M[^"]+)"/g)) {
+      expect(leg[1]!.match(/-?\d+(\.\d+)?/g)).toHaveLength(6);
+    }
+    expect(sky).toContain("tds-season-sky__head");
+    expect(sky).toContain("tds-season-sky__sleigh");
+  });
+
+  it("gallops: the front pair swings against the back pair, the body bounds", () => {
+    expect(css).toMatch(/\.tds-season-sky__leg--front\s*\{[^}]*animation:\s*tds-season-gallop-front var\(--tds-season-gallop\)/);
+    expect(css).toMatch(/\.tds-season-sky__leg--back\s*\{[^}]*animation:\s*tds-season-gallop-back var\(--tds-season-gallop\)/);
+    expect(css).toMatch(/\.tds-season-sky__deer\s*\{[^}]*animation:\s*tds-season-bound/);
+    const reach = (name: string) => css.match(new RegExp(`@keyframes ${name}\\s*\\{\\s*0%,\\s*100%\\s*\\{\\s*rotate:\\s*(-?\\d+)deg`))![1]!;
+    expect(Math.sign(Number(reach("tds-season-gallop-front")))).toBe(-Math.sign(Number(reach("tds-season-gallop-back"))));
+  });
+});
+
+describe("the press burst", () => {
+  const press = (target: Element, init: MouseEventInit = { detail: 1, clientX: 40, clientY: 30 }) =>
+    target.dispatchEvent(new MouseEvent("click", { bubbles: true, ...init }));
+  const bursts = () => document.querySelectorAll(".tds-season-press");
+
+  it("spreads its particles around the point, the same on every call", () => {
+    const burst = seasonPressBurst(10, 20);
+    expect(burst.getAttribute("aria-hidden")).toBe("true");
+    expect(burst.style.getPropertyValue("--x")).toBe("10px");
+    expect(burst.children).toHaveLength(PRESS_PARTICLES);
+    expect(burst.outerHTML).toBe(seasonPressBurst(10, 20).outerHTML);
+    const dx = [...burst.children].map((p) => parseFloat((p as HTMLElement).style.getPropertyValue("--dx")));
+    expect(dx.some((v) => v > 0) && dx.some((v) => v < 0)).toBe(true);
+  });
+
+  it("answers a button press in a season, and nothing else", () => {
+    document.body.innerHTML = `<button id="b"><span>Go</span></button><button id="off" disabled></button><p id="t">text</p><input type="submit" id="i">`;
+    const stop = mountSeasonPress();
+    press(document.getElementById("b")!.firstElementChild!);
+    expect(bursts()).toHaveLength(0);
+    document.documentElement.setAttribute("data-season", "easter");
+    press(document.getElementById("t")!);
+    press(document.getElementById("off")!);
+    press(document.getElementById("i")!);
+    expect(bursts()).toHaveLength(0);
+    press(document.getElementById("b")!.firstElementChild!);
+    expect(bursts()).toHaveLength(1);
+    expect((bursts()[0] as HTMLElement).style.getPropertyValue("--y")).toBe("30px");
+    // Inside the button, behind its label: text stays in front.
+    expect(document.getElementById("b")!.firstElementChild!.className).toBe("tds-season-press");
+    expect(document.getElementById("b")!.classList.contains("tds-season-press-host--anchor")).toBe(true);
+    stop();
+    press(document.getElementById("b")!);
+    expect(bursts()).toHaveLength(1);
+  });
+
+  it("leaves a keyboard press from the control's middle and clears itself", () => {
+    document.documentElement.setAttribute("data-season", "christmas");
+    document.body.innerHTML = `<a class="btn" href="#x">Go</a>`;
+    const link = document.querySelector("a")!;
+    vi.spyOn(link, "getBoundingClientRect").mockReturnValue({ left: 100, top: 50, width: 80, height: 40 } as DOMRect);
+    const stop = mountSeasonPress();
+    press(link, { detail: 0 });
+    const burst = bursts()[0] as HTMLElement;
+    expect(burst.style.getPropertyValue("--x")).toBe("40px");
+    expect(burst.style.getPropertyValue("--y")).toBe("20px");
+    burst.firstElementChild!.dispatchEvent(new Event("animationend", { bubbles: true }));
+    expect(bursts()).toHaveLength(0);
+    expect(link.className).toBe("btn");
+    stop();
+  });
+
+  it("takes a site's own button classes", () => {
+    document.documentElement.setAttribute("data-season", "newyear");
+    document.body.innerHTML = `<a class="hero-cta" href="#x">Go</a><a class="other" href="#y">No</a>`;
+    const stop = mountSeasonPress({ also: ".hero-cta" });
+    press(document.querySelector(".other")!);
+    expect(bursts()).toHaveLength(0);
+    press(document.querySelector(".hero-cta")!);
+    expect(bursts()).toHaveLength(1);
+    stop();
+  });
+
+  it("stays still under the motion switch and reduced motion", () => {
+    document.documentElement.setAttribute("data-season", "halloween");
+    document.body.innerHTML = `<button>Go</button>`;
+    const stop = mountSeasonPress();
+    document.documentElement.setAttribute("data-a11y-motion", "");
+    press(document.querySelector("button")!);
+    document.documentElement.removeAttribute("data-a11y-motion");
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: q.includes("reduce") }));
+    press(document.querySelector("button")!);
+    expect(bursts()).toHaveLength(0);
+    vi.unstubAllGlobals();
+    stop();
+  });
+});
+
 describe("seasons.css", () => {
+  it("keeps text in front: hat, edge and burst lie behind their host's content", () => {
+    for (const [host, piece] of [
+      ["hat-host", "hat"],
+      ["edge-host", "edge"],
+      ["press-host", "press"],
+    ]) {
+      expect(css).toMatch(new RegExp(`\\.tds-season-${host}\\s*\\{[^}]*isolation:\\s*isolate`));
+      expect(css).toMatch(new RegExp(`\\.tds-season-${piece}\\s*\\{[^}]*z-index:\\s*-1`));
+    }
+    // A burst never leaves its button, so it never covers the lines around it.
+    expect(css).toMatch(/\.tds-season-press\s*\{[^}]*overflow:\s*clip/);
+  });
+
   it("shows nothing without a season", () => {
     for (const block of ["scene", "hat", "edge", "greeting", "sky"]) {
       expect(css).toMatch(new RegExp(`\\.tds-season-${block}\\s*\\{[^}]*display:\\s*none`));

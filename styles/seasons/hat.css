@@ -2,12 +2,15 @@
 /* At a tilt on the corner of the logo. The host (the logo link) gets
    `tds-season-hat-host` and places the hat with `--tds-season-hat-x`,
    `--tds-season-hat-y` and `--tds-season-hat-size`. Decoration only. */
+/* Text stays in front: the hat sits behind the wordmark's letters. */
 .tds-season-hat-host {
   position: relative;
+  isolation: isolate;
 }
 .tds-season-hat {
   display: none;
   position: absolute;
+  z-index: -1;
   left: var(--tds-season-hat-x, -0.125rem);
   top: var(--tds-season-hat-y, -0.7rem);
   width: var(--tds-season-hat-size, 1.5rem);

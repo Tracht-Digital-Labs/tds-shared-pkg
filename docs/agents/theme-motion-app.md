@@ -119,6 +119,18 @@ page asked for the same.
 - **`mountSeasonEggs()`** listens for the season's word (`schnee`/`snow`, `prost`/`cheers`, `hase`/`bunny`,
   `buh`/`boo`) outside form fields and sets `html[data-season-flurry]` for 6 s; a site's own figures join the hop
   with `tds-season-hops`. Not on pages with a sign-in or payment form.
+- **Text stays in front** (asked for, 2026-12-22): no particle, hat, edge or burst ever covers a line, a link or a
+  field. The fixed scene lies under every section; a `local` scene comes **first** in its host, before every piece
+  of content (a carousel, a card), which must follow it in the markup. Hat and edge hosts are stacking contexts
+  (`isolation: isolate`) with the piece at `z-index: -1`, behind the host's letters. `seasons.test.ts` pins it.
+- **`mountSeasonPress()`** (2026-12-22, asked for: themed animations on a press): in a season, a click on a
+  `button`, `[role="button"]` or `.btn` (pointer or keyboard) sends ten of the season's particles out of it for
+  `--tds-season-burst`, on the button's own face behind its label and clipped to its shape; never under reduced motion or the motion switch,
+  never on a disabled control, nothing at all for an `<input>` button. A site names its own button classes with
+  `mountSeasonPress({ also: ".hero-cta" })`. Safe on a sign-in page (it reads no keys).
+- **The reindeer gallops** (asked for: it should run): jointed legs swing from the hip, front pair against back pair,
+  the far legs a sixth of a stride behind; the body bounds, the head nods, the sleigh rocks
+  (`--tds-season-gallop`).
 
 ## The phone app shell (`./app` + `styles/app-shell.css`, opt-in)
 

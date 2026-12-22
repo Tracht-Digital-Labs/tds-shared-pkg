@@ -17,6 +17,17 @@
   stroke: #c9a26b;
   stroke-width: 1.2;
 }
+/* The reindeer gallops: each leg swings from its hip, the front pair
+   against the back pair and the far legs a little behind the near ones;
+   the body bounds with every stride, the head nods, the sleigh rocks. */
+.tds-season-sky__leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.tds-season-sky__head {
+  transform-box: fill-box;
+  transform-origin: 0 100%;
+}
 @media (prefers-reduced-motion: no-preference) {
   html[data-season]:not([data-a11y-motion]) .tds-season-sky {
     display: block;
@@ -31,6 +42,24 @@
   html[data-season="newyear"]:not([data-a11y-motion]) .tds-season-sky__art--newyear {
     top: 6%;
     animation-name: tds-season-shooting-star;
+  }
+  html:not([data-a11y-motion]) .tds-season-sky__leg--front {
+    animation: tds-season-gallop-front var(--tds-season-gallop) var(--tds-ease-in-out) infinite;
+  }
+  html:not([data-a11y-motion]) .tds-season-sky__leg--back {
+    animation: tds-season-gallop-back var(--tds-season-gallop) var(--tds-ease-in-out) infinite;
+  }
+  html:not([data-a11y-motion]) .tds-season-sky__leg--far {
+    animation-delay: calc(var(--tds-season-gallop) / -6);
+  }
+  html:not([data-a11y-motion]) .tds-season-sky__deer {
+    animation: tds-season-bound var(--tds-season-gallop) var(--tds-ease-in-out) infinite;
+  }
+  html:not([data-a11y-motion]) .tds-season-sky__head {
+    animation: tds-season-nod var(--tds-season-gallop) var(--tds-ease-in-out) infinite;
+  }
+  html:not([data-a11y-motion]) .tds-season-sky__sleigh {
+    animation: tds-season-bound var(--tds-season-gallop) var(--tds-ease-in-out) calc(var(--tds-season-gallop) / -3) infinite;
   }
   html:not([data-a11y-motion]) .tds-season-sky__wing {
     transform-origin: 50% 50%;
@@ -62,6 +91,43 @@
   100% {
     translate: calc(70vw + 9rem) 9rem;
     opacity: 0;
+  }
+}
+/* Extended (front reaching, back pushing) and gathered, in turn. */
+@keyframes tds-season-gallop-front {
+  0%,
+  100% {
+    rotate: -38deg;
+  }
+  50% {
+    rotate: 28deg;
+  }
+}
+@keyframes tds-season-gallop-back {
+  0%,
+  100% {
+    rotate: 34deg;
+  }
+  50% {
+    rotate: -30deg;
+  }
+}
+@keyframes tds-season-bound {
+  0%,
+  100% {
+    translate: 0 -2px;
+  }
+  50% {
+    translate: 0 1.5px;
+  }
+}
+@keyframes tds-season-nod {
+  0%,
+  100% {
+    rotate: -6deg;
+  }
+  50% {
+    rotate: 5deg;
   }
 }
 @keyframes tds-season-wing {

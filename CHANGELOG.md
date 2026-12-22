@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **`mountSeasonPress()` (`./seasons`, `styles/seasons/press.css`):** in a season a button press sends a small burst
+  of the season's particles (snow, confetti, blossoms, leaves) across the button's face, behind its label and
+  clipped to its shape; never under
+  reduced motion or the motion switch, never on a disabled control.
+
+### Changed
+- **Seasons keep text in front:** the logo's hat and the footer edge lie behind their host's letters (hosts are
+  stacking contexts, the pieces at `z-index: -1`); a local scene must come first in its host.
+- **The reindeer in the Christmas sky gallops:** jointed legs, a bounding body, a nodding head, a rocking sleigh.
+
+### Added
 - **Holiday seasons for the public sites (`./seasons` + `styles/seasons.css`, opt-in).** Christmas (1–26 Dec), New Year
   (27 Dec–6 Jan), Easter (Good Friday–Easter Monday) and Halloween (24–31 Oct), decided before the first paint by the
   visitor's own date (`seasonBootScript`), never on the server. Markup strings for the particle scene (fixed or local,
