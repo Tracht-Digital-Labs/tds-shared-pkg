@@ -131,6 +131,22 @@
     padding: 1rem;
   }
 }
+/* A plain list of cards has no layout of its own and set them edge to edge.
+   Layered too: a list that brings its own grid keeps it. */
+@layer components {
+  [data-surface="panel"] :is(ul, ol):has(> .tds-card + .tds-card) {
+    display: grid;
+    gap: 1rem;
+  }
+}
+/* The head of a card that opens on click: the card is its box already. */
+[data-surface="panel"] .tds-card > .btn-ghost.tds-row {
+  width: 100%;
+  padding-inline: 0;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
 [data-surface="panel"] .tds-settings-section {
   padding: 1.25rem;
   box-shadow: var(--tds-elevation-card);
