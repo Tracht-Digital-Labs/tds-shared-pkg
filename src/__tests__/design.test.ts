@@ -319,14 +319,16 @@ describe("surface character", () => {
     expect(surfaceCss.panel).toMatch(/--tds-radius-chip:\s*0\.75rem/);
   });
 
-  it("has the panel state an elevation rather than inherit one", () => {
-    // The panel used to be pinned to `--tds-elevation-card: none`. That was
-    // right while the tint convention carried ALL hierarchy, but a dashboard
-    // of a dozen equal-weight cards on a near-white page read as one flat
-    // sheet, so the panel now takes the smallest shadow at rest and lifts on
-    // hover (app.css). What still matters is that the surface DECIDES —
-    // inheriting base's default silently would be the actual regression.
-    expect(surfaceCss.panel).toMatch(/--tds-elevation-card:\s*\S+/);
+  it("gives the panel its own soft elevation scale, in both themes", () => {
+    // Cards rest on a contact shadow, dialogs float on the large one. Both
+    // must be real values: at `none` a dialog has only its hairline left.
+    const light = ruleBlock(surfaceCss.panel, '[data-surface="panel"]')!;
+    const dark = surfaceCss.panel.slice(surfaceCss.panel.indexOf('[data-surface="panel"] [data-theme="dark"]'));
+    for (const block of [light, dark.slice(0, dark.indexOf("}"))]) {
+      expect(block).toMatch(/--tds-elevation-card:\s*var\(--tds-shadow-sm\)/);
+      expect(block).toMatch(/--tds-elevation-raised:\s*var\(--tds-shadow-lg\)/);
+      for (const step of ["sm", "md", "lg"]) expect(block).toContain(`--tds-shadow-${step}:`);
+    }
   });
 
   it("declares the whole panel token family in base.css", () => {
@@ -339,7 +341,6 @@ describe("surface character", () => {
       "--tds-panel-rail-from",
       "--tds-panel-rail-to",
       "--tds-panel-canvas",
-      "--tds-panel-glow",
       "--tds-panel-title-size",
       "--tds-page-card",
       "--tds-page-line",
@@ -422,10 +423,8 @@ describe("surface character", () => {
     expect(flat).not.toContain("--tds-panel-accent");
     // `--tds-elevation-raised` carries the modal panel's and the dropdown's
     // depth. Zeroing it globally to kill the card lift would make every
-    // overlay on the site float with nothing separating it from the page;
-    // the lift is switched off in app.css, where the overlay is drawn.
+    // overlay on the site float with nothing separating it from the page.
     expect(flat).not.toContain("--tds-elevation-raised");
-    expect(app).toContain('[data-surface="panel"][data-flat] .tds-card::after');
   });
 
   it("gives every edge-only primitive a fill counterpart under [data-flat]", () => {
@@ -538,9 +537,9 @@ describe("surface character", () => {
   it("scopes panel rules on generic primitives to the panel surface", () => {
     // app.css is imported by the BLOG too (for .editorial-grid). An unscoped
     // rule on .tds-card / .tds-widget / .tds-page__title would silently hand
-    // the blog the panel's canvas, hover elevation and display sizes.
+    // the blog the panel's canvas, card padding and display sizes.
     for (const selector of [
-      ".tds-card:hover",
+      ".tds-card",
       ".tds-widget__title",
       ".tds-page__title",
       ".panel-main",
@@ -1984,22 +1983,14 @@ describe("decoration layer", () => {
     const bar = ruleBody(primitives, ".tds-brandbar");
     expect(bar).toContain("var(--tds-brandbar-1)");
     expect(bar).toContain("var(--tds-brandbar-gap)");
-    expect(app, "the panel page head re-derives the bar geometry").toContain(
-      "var(--tds-brandbar-1)",
-    );
   });
 
-  it("keeps the panel's page-head bar on the per-product accent", () => {
-    // The bar's first and longest segment must stay `--tds-panel-accent`
-    // or the management frontend loses the red that says "this session
-    // can administrate" — the one per-product difference in the system.
-    const head = app.slice(
-      app.indexOf('[data-surface="panel"] .tds-page__head::before'),
-      app.indexOf('[data-surface="panel"] .tds-page__eyebrow'),
-    );
-    expect(head).toMatch(
-      /background-image:\s*\n?\s*linear-gradient\(var\(--tds-panel-accent\)/,
-    );
+  it("keeps the panel's page head on the per-product accent", () => {
+    // The kicker is the page's own sign of which product this is; without it
+    // only the rail says "this session can administrate".
+    const at = app.indexOf('[data-surface="panel"] .tds-page__eyebrow');
+    expect(at).toBeGreaterThan(-1);
+    expect(app.slice(at, app.indexOf("}", at))).toContain("color: var(--tds-panel-accent)");
   });
 
   it("gates the conduit build-up on no-preference and never loops it", () => {
@@ -2491,7 +2482,7 @@ describe("the theme preview under the pointer", () => {
   });
 });
 
-describe("hard 2D shadows (public surfaces and, since 2026-10-06, the panels)", () => {
+describe("hard 2D shadows (public surfaces only)", () => {
   const TOKENS = ["--tds-shadow-hard", "--tds-shadow-hard-sm", "--tds-shadow-hard-press", "--tds-shadow-hard-hover", "--tds-shadow-hard-sm-hover"];
 
   it("default to none in base.css, so only a surface that opts in draws one", () => {
@@ -2501,11 +2492,11 @@ describe("hard 2D shadows (public surfaces and, since 2026-10-06, the panels)", 
     expect(base).toContain("--tds-shadow-ink:");
   });
 
-  it("are set by the marketing, blog and panel surfaces, and by no other", () => {
+  it("are set by the marketing and blog surfaces, and by no other", () => {
     for (const surface of SURFACES) {
       const css = surfaceCss[surface];
       for (const token of TOKENS) {
-        if (surface === "marketing" || surface === "blog" || surface === "panel") {
+        if (surface === "marketing" || surface === "blog") {
           expect(css, `${surface} ${token}`).toMatch(new RegExp(`${token}:\\s*\\d+px \\d+px 0 0 var\\(--tds-shadow-ink\\)`));
         } else {
           expect(css, `${surface} ${token}`).not.toContain(`${token}:`);
@@ -2520,7 +2511,43 @@ describe("hard 2D shadows (public surfaces and, since 2026-10-06, the panels)", 
     for (const selector of uses) {
       expect(selector).toContain('[data-surface="marketing"]');
       expect(selector).toContain('[data-surface="blog"]');
-      expect(selector).toContain('[data-surface="panel"]');
+      expect(selector).not.toContain('[data-surface="panel"]');
+    }
+  });
+});
+
+describe("panel components", () => {
+  const css = stripComments(read("app/panel-components.css"));
+
+  it("scopes every rule to the panel surface", () => {
+    const flat = css.replace(/@layer components \{/g, "");
+    for (const m of flat.matchAll(/([^{}]+)\{[^{}]*\}/g)) {
+      expect(m[1]!.trim()).toMatch(/^\[data-surface="panel"\]/);
+    }
+  });
+
+  it("leaves a card's own padding utility in charge", () => {
+    // Unlayered, the default would beat every `p-*` an island writes.
+    expect(css).toMatch(/@layer components \{\s*\[data-surface="panel"\] \.tds-card \{\s*padding:/);
+    expect(css.replace(/@layer components \{[^}]*\}\s*\}/, "")).not.toMatch(/\.tds-card \{[^}]*padding:/);
+  });
+
+  it("never draws a record card inside another card", () => {
+    for (const primitive of [".tds-table:not(", ".tds-list:has(> .tds-list__row):not("]) {
+      const at = css.indexOf(primitive);
+      expect(at, primitive).toBeGreaterThan(-1);
+      const selector = css.slice(at, css.indexOf("{", at));
+      for (const box of [".tds-card", ".tds-widget", ".tds-settings-section", ".tds-modal__panel"]) {
+        expect(selector).toContain(box);
+      }
+    }
+  });
+
+  it("keeps the dashboard's slot display off the surface scope", () => {
+    // The host hides a slot with `.widget-slot.is-hidden` (0,2,0); a scoped
+    // `display` would tie with it and bring switched-off widgets back.
+    for (const m of app.matchAll(/([^{}]*\.widget-slot\s*)\{([^}]*)\}/g)) {
+      if (/display:/.test(m[2]!)) expect(m[1]!.trim()).toBe(".widget-slot");
     }
   });
 });

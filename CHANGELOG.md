@@ -6,6 +6,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **The panel surface has a product-UI look of its own** (management frontend and customer portal). The hard 2D offset
+  from 0.48 is gone from `[data-surface="panel"]`; cards, dropdowns and dialogs take a soft elevation scale with dark
+  twins. Flat canvas, neutral dashboard tiles of equal height, compact controls, sentence-case labels, underlined tabs,
+  tables and row lists on a card surface. The page head's three-part bar and `--tds-panel-glow` are removed. New partial
+  `styles/app/panel-components.css`. Marketing and blog surfaces are unchanged.
+
+### Added
+- **`.tds-icon-btn`**: a square, glyph-only button.
+
+### Fixed
+- Panel cards without a padding utility no longer put their content on the edge, a button written straight into a
+  `.tds-stack` no longer spans the page, and the collapsed rail's tooltips are no longer clipped by its scroll area.
+
 ### Added
 - **Hidden seasonal figures** (`./seasons`: `mountSeasonFinds()`, `styles/seasons/finds.css`): a site marks hiding
   places with `data-season-find`; in a season a small figure peeks over that edge. Six figures per season, two of

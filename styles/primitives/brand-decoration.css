@@ -306,10 +306,8 @@
    segment's own pixel size instead of being stretched — the ends stay half
    circles whatever the height. Sizes and positions come from the same five
    tokens as the colours. Caps glued to a body were tried first and left a
-   visible seam at every join. The panel's page head draws the same bar and
-   takes the same mask. */
-.tds-brandbar,
-[data-surface="panel"] .tds-page__head::before {
+   visible seam at every join. */
+.tds-brandbar {
   --tds-brandbar-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' ry='50%25'/%3E%3C/svg%3E");
   --tds-brandbar-mid: calc(var(--tds-brandbar-1) + var(--tds-brandbar-gap));
   --tds-brandbar-end: calc(

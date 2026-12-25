@@ -1,8 +1,8 @@
 /* === Sidebar nav items =========================================== */
 
 /* Shared nav-link treatment for the panel sidebars. The active item gets a
-   tinted wayfinding fill and a border in the primary (or a per-item
-   `--nav-hue`); no stripe on the edge.
+   neutral fill and its icon in the section's `--nav-hue`; no stripe on the
+   edge.
    The host shell must actually APPLY `.nav-item--active` — it ships
    `data-nav` attributes on each link, and for a long while nothing read
    them, so this active treatment was dead code from the panel's point of
@@ -33,46 +33,35 @@
   /* icon | label. `1fr` (not `auto`) so every label starts on the same
      x-position regardless of its length, and so the label can be hidden
      in the collapsed rail without the icon moving. */
-  grid-template-columns: 1.75rem 1fr;
+  grid-template-columns: 1.25rem 1fr;
   align-items: center;
   gap: 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   border-radius: var(--tds-radius-btn);
-  /* Transparent border at rest so `.nav-item--active`'s 1px border does
-     not shift the row by a pixel when it appears. */
-  border: 1px solid transparent;
   color: var(--color-muted);
   transition:
     color var(--tds-dur-fast) var(--tds-ease-out),
-    background-color var(--tds-dur-fast) var(--tds-ease-out),
-    border-color var(--tds-dur-fast) var(--tds-ease-out);
+    background-color var(--tds-dur-fast) var(--tds-ease-out);
 }
 .nav-item:hover {
   color: var(--color-ink);
   background: var(--color-soft);
 }
-/* The tinted icon chip — the same 14% wash / hue-coloured glyph as
-   `.stat-tile__icon`, so a nav row and a KPI tile of the same hue read as
-   the same family. Sized to the grid column. */
+/* The glyph, bare: the row's own fill marks hover and the current page, so a
+   second box around the icon would say the same thing twice. */
 .nav-item__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 0.5rem;
+  width: 1.25rem;
+  height: 1.25rem;
   color: currentColor;
-  background: transparent;
-  transition:
-    color var(--tds-dur-fast) var(--tds-ease-out),
-    background-color var(--tds-dur-fast) var(--tds-ease-out);
+  transition: color var(--tds-dur-fast) var(--tds-ease-out);
 }
 .nav-item:hover .nav-item__icon,
 .nav-item--active .nav-item__icon {
   color: var(--nav-ink);
-  /* Scrim rather than a mix of the ink, for the same fallback reason as
-     `.nav-item--active` below: the glyph would otherwise vanish into its
-     own chip without `color-mix`. */
-  background: rgb(255 255 255 / 0.14);
 }
 .nav-item__label {
   min-width: 0;
@@ -81,26 +70,24 @@
   white-space: nowrap;
 }
 .nav-item--active {
-  color: var(--nav-ink);
+  color: var(--color-ink);
+  font-weight: 600;
   /* A plain white scrim, NOT a `color-mix()` of the ink. Two reasons: the
      rail is a gradient, so a `--color-card`-based fill would band against
      it; and lightningcss emits a no-`color-mix` fallback that collapses a
-     `color-mix(var(--x) …)` to bare `var(--x)` — which, with the label also
+     `color-mix(var(--x) …)` to bare `var(--x)` — which, with a label
      reading `--nav-ink`, rendered the row's text in its own background
      colour on any engine without `color-mix`. The hue still identifies the
-     row through the ink, the border and the icon chip. */
+     row through its icon. */
   background: rgb(255 255 255 / 0.1);
-  border-color: color-mix(in srgb, var(--nav-ink) 30%, transparent);
 }
 
-/* Small uppercase group heading between nav sections. Promoted from the
-   host's global.css, which was the only component class it owned. */
+/* Small group heading between nav sections. */
 .nav-group-label {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  opacity: 0.6;
-  margin: 0.75rem 0.75rem 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  margin: 1rem 0.75rem 0.25rem;
 }
 
 /* === Sidebar surface (bold navy panel) =========================== */
@@ -142,6 +129,10 @@
   --color-soft: rgb(255 255 255 / 0.08);
   --color-card: var(--color-surface-navy);
   --nav-hue: #ffffff;
+  /* The open-setup count sits on the rail: the light theme's dark warning ink
+     would vanish here, so the rail takes the dark theme's twin. */
+  --color-warning: #e9b455;
+  --color-warning-ink: #e9b455;
   /* Re-declare `color` so the remap also reaches text that only *inherits*
      its colour (the wordmark's "Tracht", `.link-underline { color: inherit }`
      sign-out links). Without this the panel's children inherit the PAGE's
@@ -195,6 +186,10 @@
    Only the rail collapses. The mobile `.nav-drawer-panel` shares the
    rail's surface but is already a deliberate full-label overlay. */
 .portal-sidebar {
+  /* `contain` below makes the rail a stacking context; without a level of its
+     own the page would paint over the collapsed rail's tooltips. Just above
+     `.panel-topbar`. */
+  z-index: 31;
   transition: width var(--tds-dur-base) var(--tds-ease-in-out);
   /* A collapsing rail that is a flex sibling of `main` CANNOT be made
      compositor-only — changing its width is a layout change by definition,
@@ -220,7 +215,7 @@
   width: 4.5rem;
 }
 .portal-sidebar.collapsed .nav-item {
-  grid-template-columns: 1.75rem;
+  grid-template-columns: 1.25rem;
   justify-content: center;
   gap: 0;
 }
@@ -262,10 +257,12 @@
 }
 .portal-sidebar.collapsed .nav-item[data-tip]::after {
   content: attr(data-tip);
-  position: absolute;
-  left: calc(100% + 0.75rem);
-  top: 50%;
-  transform: translateY(-50%);
+  /* Fixed, so the scrolling nav list cannot clip it. The rail's `contain:
+     layout` makes it the containing block, `left` counts from its edge, and
+     with no `top` the box keeps the height of its own row. */
+  position: fixed;
+  left: calc(100% + 0.5rem);
+  align-self: center;
   z-index: 70;
   padding: 0.25rem 0.5rem;
   border-radius: var(--tds-radius-input);

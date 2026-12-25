@@ -86,7 +86,7 @@ surface. `--color-border` is an accepted alias of `--color-line` (27 call sites)
 `surfaces/blog.css` set them (`6px 6px 0 0 var(--tds-shadow-ink)` …). Primitives read them only under
 `:is([data-surface="marketing"], [data-surface="blog"])`: boxes take the large offset, controls the small one and press
 into it with `translate`. Dark tones re-declare them with black ink (a `var()` in a custom property resolves where
-declared). The panel surface draws them too since 0.48. Blurred `--tds-shadow-*` / `--tds-elevation-*` are unchanged.
+declared). The panel surface drew them from 0.48 until 2026-12-25; it has its own soft scale now. Blurred `--tds-shadow-*` / `--tds-elevation-*` are unchanged.
 **Nothing transitions `box-shadow`**; the panel's hover elevation is an `opacity` fade on a pseudo-element.
 
 **A lifted control holds its resting area** (`base/hover-hold.css`, 2026-12-22). A hover lift moves the hit area
@@ -107,18 +107,25 @@ own fill. A consumer that derives an ink from a fill (the landingpage's `--lp-fi
 
 ## The panel surface
 
-- **`--tds-panel-accent` is the single knob**: rail gradient, canvas tint, ambient glow and page-head rule are
+- **`--tds-panel-accent` is the single knob**: rail gradient, canvas tint and page eyebrow are
   `color-mix()`es over it.
 - **Per-product accent:** `[data-surface="panel"][data-frontend="admin"]` swaps it to `--color-management` (burgundy).
   The base block stays navy, because `tds-tools-frontend` writes no `data-frontend`; `design.test.ts` fails if the base
   accent stops being `--color-primary`.
 - `--color-management`'s dark twin is `#e8536f` (`--color-accent`'s dark value equals `--color-cat-rose`).
 - When the accent moves, re-check nav zones (the host's `panelHues.ts`); the rail suite asserts ΔE > 15 between admin zones.
-- **Depth:** the hard offset, blurred elevation `none`. The ink is the landingpage's `rgb(5 15 104 / 0.6)` (opaque navy
-  fused a navy button with its offset); `.btn-primary` / `.btn-accent` cast a 45 %-into-black shade of their own fill.
-  A light themed subtree restates the ink, `[data-surface="panel"] [data-theme]` the offsets.
-- **Spacing carries the offset:** `.dashboard-grid` gaps 1.5rem, a `.tds-stack` of `.tds-card`s 1.25rem. At 0.75–1rem
-  the 6 px shadow ate the gap and cards read as one slab.
+- **Depth:** a soft elevation scale. `--tds-shadow-sm` for cards, tables and secondary buttons, `-md` for dropdowns,
+  `-lg` for dialogs, each with a dark twin. Nothing lifts on hover (`--tds-hover-hold: 0px`); buttons and rows answer
+  with a fill.
+- **Component voice:** `styles/app/panel-components.css` holds the panel's compact controls, sentence-case labels,
+  underlined tabs and record surfaces, every selector scoped to `[data-surface="panel"]`.
+  - A table or row list standing on the page is a card; inside a card, widget, settings section or dialog it stays bare.
+  - Ghost and danger buttons in a table or list row show their box only on hover.
+  - `.tds-card` has a default padding in `@layer components`, so an island's `p-*` utility still wins.
+  - Colour belongs to status and to icons. A dashboard tile shows its hue in the corner icon only.
+- **`.tds-icon-btn`** is the square glyph-only button (44px on coarse pointers); it needs an `aria-label`.
+- **`display` on `.widget-slot` stays on the bare class**: a scoped rule would tie with the host's
+  `.widget-slot.is-hidden` and bring switched-off tiles back.
 - `--tds-panel-*` and `--tds-page-*` live in `base.css` with inert defaults. `--tds-page-card|line|muted` escape the
   rail's token remap.
 - **`--nav-hue` must never be declared on `.nav-item`** (set per section on `.nav-group`, white fallback on
@@ -128,7 +135,7 @@ own fill. A consumer that derives an ink from a fill (the landingpage's `--lp-fi
 - The dark rail deepens via `[data-surface="panel"][data-theme="dark"]` (18 % share).
 - `.portal-sidebar` takes `contain: layout` (not `paint`, not `size`).
 - **The dashboard colour classes are shared:** `.chip--*`, `.status-pill*`, `.stat-tile*`, `.section-accent`,
-  `.nav-item*`, the hued `.widget-slot` (45 % border / 12 % wash).
+  `.nav-item*`.
 
 ## Layout tokens
 
@@ -149,7 +156,7 @@ own fill. A consumer that derives an ink from a fill (the landingpage's `--lp-fi
 - `.tds-circuit` — conduit lines in a decorative `<svg aria-hidden="true">`; animated parts need `pathLength="1"` and
   `data-circuit-line` / `data-circuit-node`.
 - `.tds-brandbar` — bordeaux · coral · gold accent; punctuation, not wallpaper. Every segment is a pill at every
-  size (0.54): an SVG pill mask per segment (`ry="50%"`, no viewBox), shared with the panel page head. Never
+  size (0.54): an SVG pill mask per segment (`ry="50%"`, no viewBox). Never
   scale a bar or a segment with `transform` — that flattens the ends; animate a clip, a width or a height.
 - `.tds-tone-*` — four grounds; dark ones remap page tokens.
 - Alphas go through `--tds-decor-*` tokens; decoration never takes a click or focus.

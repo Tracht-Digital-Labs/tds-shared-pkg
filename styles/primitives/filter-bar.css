@@ -145,7 +145,7 @@
     transform: translateY(-0.375rem);
   }
 }
-:is([data-surface="marketing"], [data-surface="blog"], [data-surface="panel"]) .tds-filterbar__panel {
+:is([data-surface="marketing"], [data-surface="blog"]) .tds-filterbar__panel {
   box-shadow: var(--tds-shadow-hard);
 }
 .tds-filterbar__search {

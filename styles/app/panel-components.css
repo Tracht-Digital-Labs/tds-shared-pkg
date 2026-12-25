@@ -1,0 +1,206 @@
+/* === Panel components =============================================
+   The shared primitives in the panel's product-UI voice: compact controls,
+   sentence-case labels, records on a card surface. Every selector is scoped to
+   `[data-surface="panel"]`, because the blog imports app.css too. Geometry,
+   colour and depth stay in surfaces/panel.css. */
+
+/* --- Buttons ------------------------------------------------------- */
+
+[data-surface="panel"] .btn {
+  padding: 0.4375rem 0.875rem;
+  line-height: 1.25rem;
+}
+[data-surface="panel"] .tds-icon-btn {
+  padding: 0;
+}
+[data-surface="panel"] :is(.btn-ghost, .btn-danger) {
+  background: var(--color-card);
+  box-shadow: var(--tds-shadow-sm);
+}
+/* Fill changes only. A column of row actions that each jump on hover makes
+   the table restless. */
+[data-surface="panel"] :is(.btn-primary, .btn-accent):hover:not(:disabled) {
+  opacity: 0.88;
+  transform: none;
+}
+[data-surface="panel"] .btn-ghost:hover:not(:disabled) {
+  background: var(--color-soft);
+}
+[data-surface="panel"] .btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-danger) 8%, var(--color-card));
+}
+/* Row actions and icon buttons repeat, so they show a box only when pointed
+   at. The label or glyph is the affordance at rest. */
+[data-surface="panel"] :is(.tds-table, .tds-list__row) :is(.btn-ghost, .btn-danger),
+[data-surface="panel"] .btn-ghost.tds-icon-btn {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+[data-surface="panel"] :is(.tds-table, .tds-list__row) :is(.btn-ghost, .btn-danger) {
+  padding: 0.3125rem 0.625rem;
+}
+[data-surface="panel"] :is(.tds-table, .tds-list__row) .btn-ghost:hover:not(:disabled),
+[data-surface="panel"] .btn-ghost.tds-icon-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+}
+[data-surface="panel"] :is(.tds-table, .tds-list__row) .btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-danger) 10%, transparent);
+}
+/* The record's title in a row is a button too: pulled left by its own padding,
+   so its text starts on the same line as the details under it. */
+[data-surface="panel"] .tds-list__row .btn-ghost:first-child:not(.tds-toolbar *) {
+  margin-inline-start: -0.625rem;
+}
+/* A stack stretches its children; a button written straight into one became a
+   bar across the whole page. */
+[data-surface="panel"] .tds-stack > .btn {
+  align-self: flex-start;
+}
+
+/* --- Fields -------------------------------------------------------- */
+
+[data-surface="panel"] .field-boxed {
+  padding-block: 0.4375rem;
+  line-height: 1.25rem;
+  border-color: color-mix(in srgb, var(--color-ink) 24%, var(--color-card));
+}
+
+/* --- Labels: chips, pills, captions -------------------------------- */
+
+[data-surface="panel"] :is(.chip, .status-pill) {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* A static label takes its wash without an outline; the outline is what marks
+   a chip that can be pressed. */
+[data-surface="panel"] :is(span, p, strong):is([class*="chip--"], [class*="status-pill--"]) {
+  border-color: transparent;
+}
+[data-surface="panel"] :is(span, p, strong):is(.chip--neutral, .status-pill--ok, .status-pill--muted) {
+  background: color-mix(in srgb, var(--color-ink) 7%, transparent);
+}
+/* Amber on its shared 12% wash measured 4.21:1. */
+[data-surface="panel"] .chip--cat-amber {
+  background: color-mix(in srgb, var(--color-cat-amber) 7%, transparent);
+}
+[data-surface="panel"] :is(.tds-widget__title, .tds-table thead th, .tds-dropdown__caption) {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* --- Tabs ---------------------------------------------------------- */
+
+/* Tabs switch the view, chips filter it. Both render `.chip`, so the tab list
+   takes the underlined shape and leaves the pill to the filters. */
+[data-surface="panel"] [role="tablist"].tds-toolbar {
+  gap: 0 0.25rem;
+  border-bottom: 1px solid var(--color-line);
+}
+[data-surface="panel"] [role="tab"].chip {
+  margin-bottom: -1px;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+[data-surface="panel"] [role="tab"].chip[aria-selected="true"] {
+  color: var(--color-ink);
+  border-bottom-color: var(--tds-panel-accent);
+}
+[data-surface="panel"] [role="tab"].chip .tds-tab-indicator {
+  inset-inline: 0;
+  bottom: -2px;
+  background: var(--tds-panel-accent);
+}
+
+/* --- Cards --------------------------------------------------------- */
+
+/* A default in the components layer, so a card's own `p-*` utility still wins.
+   `.tds-card` alone sets no padding, and a dozen forms sat on its edge. */
+@layer components {
+  [data-surface="panel"] .tds-card {
+    padding: 1rem;
+  }
+}
+[data-surface="panel"] .tds-settings-section {
+  padding: 1.25rem;
+  box-shadow: var(--tds-elevation-card);
+}
+[data-surface="panel"] .tds-filterbar__panel {
+  box-shadow: var(--tds-elevation-card);
+}
+/* A bare rule takes `currentColor` from preflight: a white line in dark. */
+[data-surface="panel"] .tds-page hr:not([class]) {
+  border-color: var(--color-line);
+}
+[data-surface="panel"] .tds-modal__panel {
+  border-radius: var(--tds-radius-lg);
+}
+/* Cards in a list or a stack keep a gap; `.tds-list` has none of its own. */
+[data-surface="panel"] :is(.tds-stack, .tds-list):has(> .tds-card) {
+  gap: 1rem;
+}
+
+/* --- Records: tables and lists ------------------------------------- */
+
+/* Standing on the page, a table or a row list is a card. Inside another
+   surface it stays bare, or it would draw a box in a box. */
+[data-surface="panel"]
+  .tds-table:not(:is(.tds-card, .tds-widget, .tds-settings-section, .tds-modal__panel, .tds-prose) *) {
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--color-card);
+  border: var(--tds-border-hairline) solid var(--color-line);
+  border-radius: var(--tds-radius-card);
+  box-shadow: var(--tds-elevation-card);
+}
+[data-surface="panel"]
+  .tds-list:has(> .tds-list__row):not(
+    :is(.tds-card, .tds-widget, .tds-settings-section, .tds-modal__panel, .tds-list) *
+  ) {
+  background: var(--color-card);
+  border: var(--tds-border-hairline) solid var(--color-line);
+  border-radius: var(--tds-radius-card);
+  box-shadow: var(--tds-elevation-card);
+}
+[data-surface="panel"]
+  .tds-list:not(:is(.tds-card, .tds-widget, .tds-settings-section, .tds-modal__panel, .tds-list) *)
+  > .tds-list__row {
+  padding-inline: 1rem;
+}
+/* Rows inside a tile are details of its number, not records of their own. */
+[data-surface="panel"] .tds-widget .tds-list__row {
+  justify-content: space-between;
+  padding-block: 0.375rem;
+  font-size: 0.875rem;
+}
+/* The hover wash follows the card's lower corners. */
+[data-surface="panel"] .tds-table tbody tr:last-child > :first-child {
+  border-end-start-radius: calc(var(--tds-radius-card) - 1px);
+}
+[data-surface="panel"] .tds-table tbody tr:last-child > :last-child {
+  border-end-end-radius: calc(var(--tds-radius-card) - 1px);
+}
+[data-surface="panel"] .tds-table :is(th, td) {
+  padding: 0.625rem 1rem;
+}
+[data-surface="panel"] .tds-table tbody tr:last-child > th {
+  border-bottom: 0;
+}
+[data-surface="panel"] .tds-table > caption {
+  padding: 0.625rem 1rem;
+  text-align: start;
+}
+/* The actions column closes the row, so its buttons sit on the right edge. */
+[data-surface="panel"] .tds-table td:last-child:not(:first-child) > .tds-toolbar {
+  justify-content: flex-end;
+}
