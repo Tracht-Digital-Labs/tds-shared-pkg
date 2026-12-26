@@ -294,15 +294,15 @@
   /* --- Panel surface family ----------------------------------------
      The dashboard chrome (app.css) reads these; only surfaces/panel.css
      gives them real values. The defaults here are deliberately INERT —
-     a transparent glow, a rail that is a flat `--color-surface-navy`,
+     a rail that is a flat `--color-surface-navy`,
      a canvas equal to `--color-paper` — so any consumer that renders
      `.portal-sidebar` or `.tds-page` WITHOUT `data-surface="panel"`
      (there are none today, but app.css is also imported by the blog for
      `.editorial-grid`) is byte-identical to before these existed.
 
      `--tds-panel-accent` is the one knob everything else derives from:
-     the rail gradient, the canvas tint, the glow and the page-head rule
-     are all `color-mix()`es over it. That is what lets a single
+     the rail gradient, the canvas tint and the page eyebrow are
+     all `color-mix()`es over it. That is what lets a single
      `[data-surface="panel"][data-frontend="admin"]` token block re-theme
      the whole management frontend to the burgundy without a second
      component rule.
@@ -315,7 +315,6 @@
   --tds-panel-rail-from: var(--color-surface-navy);
   --tds-panel-rail-to: var(--color-surface-navy);
   --tds-panel-canvas: var(--color-paper);
-  --tds-panel-glow: transparent;
   --tds-panel-title-size: 1.5rem;
 
   /* --- Page-token escape hatch --------------------------------------

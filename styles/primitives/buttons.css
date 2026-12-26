@@ -46,6 +46,20 @@
   box-shadow: none;
   translate: none;
 }
+/* A button that holds a glyph and nothing else: square, so it lines up with
+   the text buttons beside it. Needs an `aria-label`. */
+.tds-icon-btn {
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+}
+@media (pointer: coarse) {
+  .tds-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
 /* In-flight state. Every island was inventing its own — a label swap
    ("Speichern …"), a bespoke inline SVG, or nothing at all — because the
    library offered only `:disabled`'s flat 50% opacity, which is

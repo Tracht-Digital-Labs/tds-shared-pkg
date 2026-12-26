@@ -189,7 +189,7 @@
   }
   /* The hard offset is read only under the public surfaces, like every other
      use of it (`none` anywhere else anyway). */
-  :is([data-surface="marketing"], [data-surface="blog"], [data-surface="panel"]) .tds-sitebar__island {
+  :is([data-surface="marketing"], [data-surface="blog"]) .tds-sitebar__island {
     box-shadow: var(--tds-shadow-hard-sm);
   }
 }

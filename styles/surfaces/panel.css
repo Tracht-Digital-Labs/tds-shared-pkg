@@ -11,8 +11,7 @@
  * shell, the same components and the same geometry; the ONLY thing that
  * differs is `--tds-panel-accent`, selected by the `data-frontend`
  * attribute the host writes onto <html>. Everything with colour in it —
- * the rail gradient, the canvas tint, the ambient glow, the page-head
- * rule — is a `color-mix()` over that single token, so the management
+ * the rail gradient, the canvas tint, the page eyebrow — is a `color-mix()` over that single token, so the management
  * frontend reads burgundy and the customer portal reads navy while
  * staying the same product.
  *
@@ -41,10 +40,11 @@
  * panel repo ever actually applied it, so panel chips rendered with the
  * marketing pill geometry.
  *
- * Depth — since 2026-10-06 the hard 2D offset of the public sites
- * (`--tds-shadow-hard*`), not a blurred elevation: cards, panels, dialogs and
- * buttons read as printed layers, and lift 2px toward the pointer on hover,
- * exactly as on the journal and the landingpage.
+ * Depth — a product-UI elevation scale (2026-12-25), not the public sites'
+ * hard offset the panels carried since 2026-10-06. A resting card is a
+ * hairline plus a 1px contact shadow, overlays float on a soft layered one,
+ * and nothing lifts on hover. A panel is read for hours and shows dozens of
+ * boxes at once; an offset under each of them competes with the data.
  *
  * Usage — `data-surface="panel"` on <html>, plus:
  *
@@ -65,42 +65,35 @@
   --tds-radius-chip: 0.75rem;
   --tds-radius-badge: 0.75rem;
 
-  /* Since 2026-10-06 the panels (and the central login, which renders on
-     this surface) take the public sites' hard 2D offset instead of a blurred
-     lift — one depth language across everything a customer sees. The blurred
-     elevation goes to none so a card never draws both. */
-  --tds-elevation-card: none;
-  --tds-elevation-raised: none;
-  /* The landingpage's ink, not base.css's opaque navy: at full strength a
-     navy button and its navy offset fused into one slab with a chamfered
-     corner, and a column of cards read as a black-edged table. 60% lets the
-     canvas through, so the offset reads as a shadow. The dark theme's own
-     ink (`:root[data-theme="dark"]`, higher specificity) is translucent
-     already and wins. Filled buttons take a shade of their own fill —
-     see the panel block at the end of primitives.css. */
-  --tds-shadow-ink: rgb(5 15 104 / 0.6);
-  --tds-shadow-hard: 6px 6px 0 0 var(--tds-shadow-ink);
-  --tds-shadow-hard-sm: 3px 3px 0 0 var(--tds-shadow-ink);
-  --tds-shadow-hard-press: 1px 1px 0 0 var(--tds-shadow-ink);
-  --tds-shadow-hard-hover: 8px 8px 0 0 var(--tds-shadow-ink);
-  --tds-shadow-hard-sm-hover: 5px 5px 0 0 var(--tds-shadow-ink);
+  /* The elevation scale: `-sm` is the contact shadow cards and secondary
+     buttons share, `-md` the dropdown's, `-lg` the dialog's. Neutral ink, so
+     a navy tint never mixes with the management burgundy. */
+  --tds-shadow-sm: 0 1px 2px 0 rgb(16 18 32 / 0.06);
+  --tds-shadow-md: 0 2px 4px -1px rgb(16 18 32 / 0.06), 0 8px 20px -4px rgb(16 18 32 / 0.14);
+  --tds-shadow-lg: 0 4px 8px -2px rgb(16 18 32 / 0.06), 0 24px 48px -12px rgb(16 18 32 / 0.24);
+  --tds-elevation-card: var(--tds-shadow-sm);
+  --tds-elevation-raised: var(--tds-shadow-lg);
+  /* Fields stay pressed in, with a soft well instead of a hard offset. */
+  --tds-shadow-inset: inset 0 1px 2px 0 rgb(16 18 32 / 0.07);
+  /* Panel controls do not lift, so there is no gap for the hover hold
+     (base/hover-hold.css) to bridge. */
+  --tds-hover-hold: 0px;
+  /* Rows answer with a neutral wash. Coral behind a column of status chips
+     reads as a state of the row. */
+  --tds-hover-wash: color-mix(in srgb, var(--color-ink) 4%, transparent);
 
-  /* Product display voice. Dashboards are read, not announced — but the
-     page title is the one place the panel is allowed to be loud, so it
-     runs heavier and larger than the 1.5rem primitives default. */
+  /* Product display voice. Dashboards are read, not announced: the page
+     title leads by weight and stays close to the content's size. */
   --tds-weight-display: 800;
   /* `.tds-page__title` and `.display-tight` read the *tight* weight, not the
      one above — raising only `--tds-weight-display` left every page heading at
      the 600 default, i.e. bigger but not bolder. Both have to move. */
   --tds-weight-display-tight: 700;
-  --tds-tracking-display: -0.03em;
-  /* Fluid, because 30px at weight 700 with -0.03em tracking is a page title
-     roughly as wide as a 375px phone MINUS its padding — "Nutzerverwaltung"
-     lands within a few pixels of the edge. `.lead` and `.section-spacing`
-     already clamp in base.css; this was the outlier. A surface layer may
-     only declare custom properties (design.test.ts), so the fluid step has
-     to live in the token, not in a media query. */
-  --tds-panel-title-size: clamp(1.5rem, 1.1rem + 1.6vw, 1.875rem);
+  --tds-tracking-display: -0.02em;
+  /* Fluid, so "Nutzerverwaltung" keeps clear of a 375px phone's edge. A
+     surface layer may only declare custom properties (design.test.ts), so the
+     step lives in the token, not in a media query. */
+  --tds-panel-title-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.625rem);
 
   /* --- The accent axis --------------------------------------------
      The default panel reads in the brand navy — that is the customer
@@ -129,10 +122,6 @@
     color-mix(in srgb, var(--color-soft) 40%, var(--color-paper))
   );
 
-  /* Ambient glow behind the page content (top-right), the one soft
-     gradient in an otherwise flat-tinted UI. */
-  --tds-panel-glow: color-mix(in srgb, var(--tds-panel-accent) 10%, transparent);
-
   /* Navy rail, deepening toward the bottom. `--color-surface-navy` and
      `--color-surface-ink` are both fixed-dark tokens, so the rail stays
      a dark panel in BOTH themes — which is the whole point of the token
@@ -141,20 +130,18 @@
   --tds-panel-rail-to: color-mix(in srgb, var(--tds-panel-accent) 55%, var(--color-surface-ink));
 }
 
-/* The shadow half of the block above, restated for a themed SUBTREE (the
-   theme toggle's hover preview), as on the marketing and blog surfaces:
-   declared on <html> the offsets resolve against the page's ink and reach a
-   `[data-theme]` region as literals. Light needs its ink restated too,
-   because base.css's `[data-theme="light"]` puts the opaque navy back. */
-[data-surface="panel"] [data-theme="light"] {
-  --tds-shadow-ink: rgb(5 15 104 / 0.6);
-}
-[data-surface="panel"] [data-theme] {
-  --tds-shadow-hard: 6px 6px 0 0 var(--tds-shadow-ink);
-  --tds-shadow-hard-sm: 3px 3px 0 0 var(--tds-shadow-ink);
-  --tds-shadow-hard-press: 1px 1px 0 0 var(--tds-shadow-ink);
-  --tds-shadow-hard-hover: 8px 8px 0 0 var(--tds-shadow-ink);
-  --tds-shadow-hard-sm-hover: 5px 5px 0 0 var(--tds-shadow-ink);
+/* Dark elevation. A shadow barely shows on this ground, so the card's hairline
+   and its lighter fill carry the step and the ink goes to black. The subtree
+   form serves the theme toggle's hover preview. */
+[data-surface="panel"][data-theme="dark"],
+[data-surface="panel"] [data-theme="dark"] {
+  --tds-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --tds-shadow-md: 0 2px 4px -1px rgb(0 0 0 / 0.4), 0 8px 20px -4px rgb(0 0 0 / 0.5);
+  --tds-shadow-lg: 0 4px 8px -2px rgb(0 0 0 / 0.4), 0 24px 48px -12px rgb(0 0 0 / 0.7);
+  --tds-elevation-card: var(--tds-shadow-sm);
+  --tds-elevation-raised: var(--tds-shadow-lg);
+  --tds-shadow-inset: inset 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --tds-hover-wash: color-mix(in srgb, var(--color-ink) 6%, transparent);
 }
 
 /* Dark theme deepens the rail instead of brightening it.
@@ -230,8 +217,7 @@
    `--tds-elevation-raised` is deliberately NOT touched. It carries the
    modal panel's and the dropdown's depth (primitives.css), and an overlay
    with no depth is unreadable — flat is about the page, not about what
-   floats above it. The panel's hover LIFT is switched off in app.css,
-   where the overlay that draws it lives.
+   floats above it.
 
    Both attributes sit on <html>, so this is one compound selector on one
    element. It comes last on purpose: `[data-surface][data-flat]` and

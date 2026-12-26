@@ -91,7 +91,7 @@
   color: var(--color-accent);
 }
 /* The hard offset of a box, where the surface draws one (see "Hard 2D shadows"). */
-:is([data-surface="marketing"], [data-surface="blog"], [data-surface="panel"]) .tds-dropzone[data-over] {
+:is([data-surface="marketing"], [data-surface="blog"]) .tds-dropzone[data-over] {
   box-shadow: var(--tds-shadow-hard);
 }
 .tds-dropzone[data-disabled] {
