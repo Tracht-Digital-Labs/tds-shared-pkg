@@ -32,7 +32,9 @@
   letter-spacing: 0.01em;
   user-select: none;
   color: var(--tds-avatar-hue);
-  background: color-mix(in srgb, var(--tds-avatar-hue) 14%, var(--color-card));
+  /* 6%, not more: initials are small text, and amber on a 14% wash of itself
+     measured 4.11:1. */
+  background: color-mix(in srgb, var(--tds-avatar-hue) 6%, var(--color-card));
   border: 1px solid color-mix(in srgb, var(--tds-avatar-hue) 30%, transparent);
 }
 .tds-avatar--sm {

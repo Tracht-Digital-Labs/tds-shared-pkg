@@ -2044,6 +2044,28 @@ describe("profile chrome", () => {
     }
   });
 
+  it("keeps avatar initials at 4.5:1 on their own wash, in both themes", () => {
+    const wash = Number(primitives.match(/--tds-avatar-hue\) (\d+)%, var\(--color-card\)/)?.[1]) / 100;
+    const colors = readFileSync(new URL("../../styles/base/colors.css", import.meta.url), "utf8");
+    const hexes = (token: string) =>
+      [...colors.matchAll(new RegExp(`--color-${token}:\\s*#(\\w{6})`, "g"))].map((m) =>
+        [0, 2, 4].map((i) => parseInt(m[1]!.slice(i, i + 2), 16)),
+      );
+    const luminance = (rgb: number[]) => {
+      const [r, g, b] = rgb.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    };
+    for (const variant of CATEGORICAL_CHIP_VARIANTS) {
+      for (const theme of [0, 1]) {
+        const ink = hexes(variant)[theme]!;
+        const card = hexes("card")[theme]!;
+        const ground = card.map((c, i) => c * (1 - wash) + ink[i]! * wash);
+        const [low, high] = [luminance(ink), luminance(ground)].sort((a, b) => a - b);
+        expect((high! + 0.05) / (low! + 0.05), `${variant} ${theme ? "dark" : "light"}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
   it("crops the avatar image instead of stretching it", () => {
     // A portrait upload in a circle without object-fit is squashed, which is
     // exactly what a phone camera produces.
