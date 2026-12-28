@@ -2565,6 +2565,17 @@ describe("panel components", () => {
     }
   });
 
+  it("ends a row's controls at its right edge", () => {
+    for (const selector of [
+      ".tds-list__row > .tds-toolbar:last-child:not(:first-child)",
+      ".tds-list__row .tds-row > :not(.btn) + .btn",
+    ]) {
+      const at = css.indexOf(selector);
+      expect(at, selector).toBeGreaterThan(-1);
+      expect(css.slice(at, css.indexOf("}", at))).toContain("margin-inline-start: auto");
+    }
+  });
+
   it("keeps the dashboard's slot display off the surface scope", () => {
     // The host hides a slot with `.widget-slot.is-hidden` (0,2,0); a scoped
     // `display` would tie with it and bring switched-off widgets back.
