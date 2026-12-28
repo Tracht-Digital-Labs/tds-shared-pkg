@@ -333,3 +333,38 @@ describe("numbered lists", () => {
     expect(renderMarkdown("2026 war gut.")).toBe("<p>2026 war gut.</p>");
   });
 });
+
+describe("images", () => {
+  it("renders an image with its alternative text", () => {
+    expect(renderMarkdown("![Ein Hof](https://api.example.test/content/blog-media/abc)")).toBe(
+      '<p><img src="https://api.example.test/content/blog-media/abc" alt="Ein Hof" loading="lazy" decoding="async"></p>',
+    );
+  });
+
+  it("does not turn the image into a link", () => {
+    expect(renderMarkdown("![a](/b.webp)")).not.toContain("<a ");
+  });
+
+  it.each(["javascript:alert(1)", "data:text/html,x", "//evil.test/x.png", "vbscript:x"])(
+    "refuses %s as an image source",
+    (src) => {
+      expect(renderMarkdown(`![a](${src})`)).not.toContain("<img");
+    },
+  );
+
+  it("keeps a quote in the alternative text inside the attribute", () => {
+    expect(renderMarkdown('![x" onerror="y](/b.webp)')).toContain('alt="x&quot; onerror=&quot;y"');
+  });
+
+  it("puts no tag into an attribute, whatever the text and the address contain", () => {
+    const html = renderMarkdown("![**fett** und `code`](/x*y*z.webp) und *kursiv*");
+    expect(html).toContain('src="/x*y*z.webp" alt="**fett** und `code`"');
+    expect(html).toContain("<em>kursiv</em>");
+  });
+
+  it("ignores a forged image slot in the source", () => {
+    expect(renderMarkdown("\uE0000\uE000 ![a](/b.webp)")).toBe(
+      '<p>0 <img src="/b.webp" alt="a" loading="lazy" decoding="async"></p>',
+    );
+  });
+});

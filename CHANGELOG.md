@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **`renderMarkdown` renders images** (`![alt](url)`, http/https/relative only), for the journal editor's preview.
+
+### Changed
+- **Panel row lists keep their controls on the right** (`.tds-list__row`): a trailing `.tds-toolbar`, or the first
+  `.btn` after other content, moves to the row's right edge; the description shrinks before the controls wrap.
+
 ### Changed
 - **The panel surface has a product-UI look of its own** (management frontend and customer portal). The hard 2D offset
   from 0.48 is gone from `[data-surface="panel"]`; cards, dropdowns and dialogs take a soft elevation scale with dark
