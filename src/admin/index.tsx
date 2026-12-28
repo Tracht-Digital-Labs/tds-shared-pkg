@@ -8,6 +8,8 @@ import { toast } from "../toast";
  * (4 copies). Promoted in 0.59. React, no motion; panel islands only.
  */
 
+export { PageStats, usePageStats, type PageStatsData, type StatsPage } from "./pageStats";
+
 /* === Runtime settings: `/admin/settings/<namespace>` ==================== */
 
 /** One setting as the core store returns it. Secrets come back masked. */

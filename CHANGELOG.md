@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **`usePageStats` and `PageStats`** (`./admin`): visits, average time and a "Statistik" link for a page in any panel
+  list. Renders nothing for a user without the statistics permission and for a site that is not measured.
 - **`renderMarkdown` renders images** (`![alt](url)`, http/https/relative only), for the journal editor's preview.
 
 ### Changed
@@ -24,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`.tds-icon-btn`**: a square, glyph-only button.
 
 ### Fixed
+- **Engaged time after a client-side page swap** (`./analytics`) is booked on the page it was spent on. On a site with
+  Astro's ClientRouter the last page of a visit used to get the time of all of them.
 - **Avatar initials reach 4.5:1 in every tint.** The wash behind them is 6% instead of 14%; amber measured 4.11:1.
 - Panel cards without a padding utility no longer put their content on the edge, a button written straight into a
   `.tds-stack` no longer spans the page, and the collapsed rail's tooltips are no longer clipped by its scroll area.
