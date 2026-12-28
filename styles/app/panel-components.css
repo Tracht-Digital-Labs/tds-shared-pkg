@@ -203,7 +203,7 @@
    the controls of a row end at its right edge, everything else starts at its
    left. The description shrinks before the controls wrap; on a phone they move
    to a line of their own and stay on the right. */
-[data-surface="panel"] .tds-list__row > :first-child:not(.btn, input):has(~ :is(.tds-toolbar, .btn):last-child) {
+[data-surface="panel"] .tds-list__row > :first-child:not(.btn, input):has(+ :is(.tds-toolbar, .btn):last-child) {
   flex: 1 1 14rem;
   min-width: 0;
 }
