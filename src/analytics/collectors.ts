@@ -8,7 +8,7 @@ import type { AnalyticsEvent } from "./types";
 /** What a collector may do with the running tracker. */
 export interface Tracker {
   /** Queue an event for the current path. */
-  push(event: Omit<AnalyticsEvent, "p">): void;
+  push(event: Omit<AnalyticsEvent, "p"> & { p?: string }): void;
   /** Send the queue within a second. */
   flushSoon(): void;
   /** Send the queue now. */
@@ -194,16 +194,22 @@ export function trackForms(t: Tracker): void {
 export function trackLifecycle(t: Tracker): void {
   let visibleSince = document.visibilityState === "visible" ? Date.now() : 0;
   let engaged = 0;
+  // The page the engaged time belongs to. Kept, because the router changes the
+  // address before it announces a swap.
+  let page = window.location.pathname;
 
-  const onHidden = () => {
+  const reportEngaged = () => {
     if (visibleSince) {
       engaged += Date.now() - visibleSince;
       visibleSince = 0;
     }
     if (engaged > 0) {
-      t.push({ t: "exit", n: Math.min(engaged, MAX_ENGAGED_MS) });
+      t.push({ t: "exit", p: clip(page || "/", 200), n: Math.min(engaged, MAX_ENGAGED_MS) });
       engaged = 0;
     }
+  };
+  const onHidden = () => {
+    reportEngaged();
     t.flush();
   };
 
@@ -222,7 +228,12 @@ export function trackLifecycle(t: Tracker): void {
   // portfolio, 2026-12-03): each swap is a page view of its own, so the
   // milestones and sections start over for it. The event never fires on
   // sites without the router.
-  t.listen(document, "astro:after-swap", () => t.pageview());
+  t.listen(document, "astro:after-swap", () => {
+    reportEngaged();
+    page = window.location.pathname;
+    if (document.visibilityState === "visible") visibleSince = Date.now();
+    t.pageview();
+  });
 
   // A page prerendered on a hunch (speculation rules) runs this script before
   // anyone looks at it. Count it when it is actually shown.

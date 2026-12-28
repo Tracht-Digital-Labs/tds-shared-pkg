@@ -198,6 +198,24 @@ describe("startAnalytics", () => {
     expect(events().filter((e) => e.t === "pageview")).toHaveLength(2);
   });
 
+  it("books the engaged time on the page it was spent on, not on the last one", async () => {
+    const before = window.location.pathname;
+    grant();
+    start();
+    await vi.advanceTimersByTimeAsync(4000);
+    // The router has already changed the address when it announces the swap.
+    history.pushState(null, "", "/zweite-seite");
+    document.dispatchEvent(new Event("astro:after-swap"));
+    await vi.advanceTimersByTimeAsync(7000);
+    window.dispatchEvent(new Event("pagehide"));
+    await settle();
+    history.replaceState(null, "", before);
+    const exits = events().filter((e) => e.t === "exit");
+    expect(exits.map((e) => e.p)).toEqual([before, "/zweite-seite"]);
+    expect(exits[0]?.n).toBeLessThan(5000);
+    expect(exits[1]?.n).toBeGreaterThanOrEqual(7000);
+  });
+
   it("counts a back/forward-cache restore as a fresh page view with fresh milestones", async () => {
     grant();
     start();
