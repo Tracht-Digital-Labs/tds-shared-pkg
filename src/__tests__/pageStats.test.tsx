@@ -57,8 +57,8 @@ describe("PageStats", () => {
     expect(screen.getAllByRole("link")).toHaveLength(2);
   });
 
-  it("survives an answer without a page list", async () => {
-    answer({ ok: true });
+  it.each([{ ok: true }, { pages: [{ path: "/artikel", pageviews: 5 }] }])("shows no numbers from an answer it does not know", async (body) => {
+    answer(body);
     render(<List />);
     expect(await screen.findAllByText(/Zahlen nicht geladen/)).toHaveLength(2);
   });

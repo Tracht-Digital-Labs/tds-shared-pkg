@@ -57,7 +57,8 @@ export function usePageStats(origin: string | null | undefined): PageStatsData |
     host ? `/analytics/pages?host=${encodeURIComponent(host)}&limit=${LIMIT}` : null,
   );
   return useMemo(() => {
-    const pages = Array.isArray(data?.pages) ? data.pages : null;
+    // An API from before the ranking ignores `host` and sends every site's pages, without a `total`.
+    const pages = Array.isArray(data?.pages) && typeof data.total === "number" ? data.pages : null;
     const hidden = error instanceof ApiError && [401, 403, 404].includes(error.status);
     if (!host || hidden || (!data && !error)) return null;
     return {
